@@ -51,3 +51,10 @@ The screenshot `preview.jpg` records the desktop empty state, not an analyzed at
 - Explicit local baseline save/readback showed zero deltas against itself and retained test effort/comfort; test baseline was then cleared. Example speed 10 km/h was entered solely to exercise comparison matching.
 - Print/PDF control exists; pagination and PDF output have not yet been visually validated. Latest Update comparison button needs browser verification.
 - User selected recreational runners improving comfort and efficiency. Product usefulness and willingness to pay remain untested.
+
+
+## Annotated evidence and review ratings — 2026-11-14
+
+- Each supported finding captures its actual video frame locally after seeking, highlights the relevant joint chain, and includes a timestamp and review-area legend. Images are kept in clip memory and printed with the report, not saved into baseline storage or JSON pose exports.
+- Five rating labels are supported for explicit manual technique review, with reviewer notes escaped and labeled as manual. Automatic five-level ratings describe tracking coverage only. Technique defaults to Not enough evidence; no good/bad cadence or angle cutoffs were fabricated.
+- 25 tests pass and app syntax passes. Tests cover rating boundaries, invalid inputs, side-specific joint highlights, aspect-ratio preservation and decoded timestamp attribution. New screenshots/review UI have not yet been verified in a real browser.

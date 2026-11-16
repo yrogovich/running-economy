@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {RATING_LABELS,trackingRating,findingJoints,captureFindingFrame} from '../dist/visual-evidence.js';
+test('coverage grades span five levels without grading the athlete',()=>{assert.deepEqual([.2,.6,.85,.93,1].map(x=>trackingRating(x).label),RATING_LABELS);for(const x of [null,NaN,-1,2])assert.equal(trackingRating(x).level,null);});
+test('highlighted joint chains match the reported side',()=>{assert.deepEqual(findingJoints('knee-left'),[[23,25],[25,27]]);assert.deepEqual(findingJoints('knee-right'),[[24,26],[26,28]]);assert.deepEqual(findingJoints('pelvis'),[[23,24]]);});
+test('capture retains video aspect ratio and records actual decoded timestamp',()=>{const calls=[];const ctx=new Proxy({}, {get:(_,key)=> (...args)=>calls.push([key,...args]),set:()=>true});const canvas={getContext:()=>ctx,toDataURL:()=> 'data:image/jpeg;base64,test'};const prior=globalThis.document;globalThis.document={createElement:()=>canvas};try{const image=captureFindingFrame({videoWidth:1920,videoHeight:1080,currentTime:2.03},{id:'torso',title:'Torso'},null);assert.equal(canvas.width,960);assert.equal(canvas.height,588);assert.equal(image.time,2.03);assert.deepEqual(calls.find(x=>x[0]==='drawImage').slice(-2),[960,540]);}finally{globalThis.document=prior;}});

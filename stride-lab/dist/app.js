@@ -1,3 +1,4 @@
+import {RATING_LABELS,trackingRating,captureFindingFrame} from './visual-evidence.js';
 import {techniqueReport,compareTechnique} from './technique.js';
 import {screenedPoints,frameAtTime} from './tracking.js';
 import {analyzeFrames, recommendations, oxygenCost, SOURCES} from './metrics.js';
@@ -77,7 +78,16 @@ $('#analyze').addEventListener('click',async()=>{
     if(frames.length%10===0){status(`Tracking ${angle} view · ${Math.round(t/duration*100)}%`);await new Promise(r=>setTimeout(r,0));}
    }
    if(cancelled)break;
-   const report=analyzeFrames(frames,angle,video.videoWidth,video.videoHeight);report.technique=techniqueReport(frames,angle,video.videoWidth,video.videoHeight,analysisContext);report.fileName=clip.file.name;report.advice=recommendations(report);reports.push(report);index++;
+   const report=analyzeFrames(frames,angle,video.videoWidth,video.videoHeight);report.technique=techniqueReport(frames,angle,video.videoWidth,video.videoHeight,analysisContext);clip.evidence={};
+   for(const finding of report.technique.findings){
+    if(cancelled)break;
+    status('Preparing annotated evidence frames…');
+    await seek(finding.time);
+    const points=frameAtTime(frames,finding.time)?.points;
+    clip.evidence[finding.id]=captureFindingFrame(video,finding,points);
+   }
+   if(cancelled)break;
+   report.fileName=clip.file.name;report.advice=recommendations(report);reports.push(report);index++;
   }
   if(cancelled){reports=[];for(const clip of clips.values())clip.frames=[];ctx.clearRect(0,0,canvas.width,canvas.height);status('Analysis cancelled. You can try again.');}
   else{renderReports();$('#progress').value=100;status('Analysis complete. Review the overlay and quality notes before interpreting measurements.');await seek(0);draw();}
@@ -126,13 +136,20 @@ window.addEventListener('beforeunload',()=>{for(const c of clips.values())URL.re
 function renderTechnique(r){
  const t=r.technique;if(!t)return '';
  const pct=x=>`${Math.round(x*100)}%`;
+ const evidence=clips.get(r.angle)?.evidence??{};
  let baseline=null;try{baseline=JSON.parse(localStorage.getItem(`stride-baseline-${r.angle}`)||'null');}catch{}
  const comparison=compareTechnique(t,baseline);
  const pace=t.context.speedKmh?`${t.context.speedKmh} km/h`:'Speed not recorded';
  return `<article class="panel technique-report"><div class="section-top"><div><p class="eyebrow">${esc(r.angle.toUpperCase())} VIEW · PERSONAL BASELINE</p><h2>${esc(t.priority)}</h2></div><span class="pill">${t.findings.length} supported observations</span></div><p class="muted">${esc(pace)} · ${esc(t.context.surface)} · ${t.duration.toFixed(1)} seconds · ${t.context.averageHeartRateBpm?`${t.context.averageHeartRateBpm} bpm`:'Heart rate not recorded'}</p>
  <div class="report-summary"><strong>Your first priority</strong><p>${t.cadence?`Your visible leg supports an estimated ${t.cadence.spm} steps/min. Confirm it against the video before trying a cadence cue. There is no automatic reason to change your current rhythm.`:t.findings.length?'The visible regions support a technique baseline. Keep your natural stride for now; this clip does not establish a movement fault to fix.':'The tracking does not support a technique prescription. Record again with a clear full-body view so the report can give specific observations.'}</p></div>
  <details class="tracking-breakdown"><summary>What this video can support</summary><div class="coverage-grid"><span>Torso <b>${pct(t.coverage.torso)}</b></span><span>Left leg <b>${pct(t.coverage.leftLeg)}</b></span><span>Right leg <b>${pct(t.coverage.rightLeg)}</b></span></div><p class="fine">Share of frames passing regional tracking checks, not a probability of correctness. An obscured leg does not invalidate a clearly tracked torso or the other leg.</p></details>
- <div class="finding-grid">${t.findings.map((f,i)=>`<section class="finding"><p class="eyebrow">OBSERVATION ${i+1}</p><h3>${esc(f.title)}</h3><div class="finding-value">${f.value}<small>${esc(f.unit)}</small></div><p>${esc(f.explanation)}</p><h4>What it means for you</h4><p>${esc(f.meaning)}</p><h4>Your next check</h4><p>${esc(f.action)}</p><button class="secondary" data-moment="${f.time}" data-view="${r.angle}">See evidence at ${f.time.toFixed(1)}s ↗</button><p class="fine">${pct(f.coverage)} relevant frames · experimental 2D observation</p><a class="fine" href="${f.source}" target="_blank" rel="noreferrer">Research and limits ↗</a></section>`).join('')}</div>
+ <div class="finding-grid">${t.findings.map((f,i)=>`<section class="finding"><p class="eyebrow">OBSERVATION ${i+1}</p><h3>${esc(f.title)}</h3>
+ ${evidence[f.id]?`<figure class="evidence-frame"><img src="${evidence[f.id].url}" alt="${esc(f.title)}: highlighted body landmarks at ${evidence[f.id].time.toFixed(2)} seconds"><figcaption>${esc(f.title)} · ${evidence[f.id].time.toFixed(2)}s. Blue highlights the review area; amber means uncertain tracking.</figcaption></figure>`:'<p class="fine">Evidence image unavailable. Use the video evidence button below.</p>'}
+ <div class="rating-box"><span>Technique rating</span><strong>${esc(f.review?.rating??'Not enough evidence')}</strong><small>${f.review?'Manually entered review — not an AI judgment':'No validated good/bad cutoff for this measurement.'}</small><div class="rating-scale">${RATING_LABELS.map((label,level)=>`<span class="rating-level level-${level} ${f.review?.rating===label?'selected':''}">${label}</span>`).join('')}</div></div>
+ <p class="fine">Tracking quality: <b>${trackingRating(f.coverage).label}</b> (${pct(f.coverage)} frames). This rates evidence coverage, not running technique.</p>
+ <details class="manual-review"><summary>Add a technique review</summary><label>Technique rating<select data-review-rating="${f.id}" data-view="${r.angle}" aria-label="Technique rating for ${esc(f.title)}"><option value="">Not rated</option>${RATING_LABELS.map(label=>`<option ${f.review?.rating===label?'selected':''}>${label}</option>`).join('')}</select></label><label>What to fix and why<textarea maxlength="1500" data-review-note="${f.id}" data-view="${r.angle}" aria-label="Review note for ${esc(f.title)}">${esc(f.review?.note??'')}</textarea></label><button class="secondary" data-apply-review="${f.id}" data-view="${r.angle}">Apply review</button><p class="fine">Use this for your own or a coach’s review. Ratings are manual and do not validate the measurement.</p></details>
+ ${f.review?.note?`<div class="review-note"><h4>Reviewer’s description / next step</h4><p>${esc(f.review.note)}</p></div>`:''}
+ <div class="finding-value">${f.value}<small>${esc(f.unit)}</small></div><p>${esc(f.explanation)}</p><h4>What it means for you</h4><p>${esc(f.meaning)}</p><h4>Your next check</h4><p>${esc(f.action)}</p><button class="secondary" data-moment="${f.time}" data-view="${r.angle}">See evidence at ${f.time.toFixed(1)}s ↗</button><p class="fine">${pct(f.coverage)} relevant frames · experimental 2D observation</p><a class="fine" href="${f.source}" target="_blank" rel="noreferrer">Research and limits ↗</a></section>`).join('')}</div>
  ${!t.cadence?'<div class="advice"><h3>Cadence needs another check</h3><p>No sufficiently consistent stride signal passed the checks. Use a watch reading or manually count visible contacts; the report will not invent a step rate.</p></div>':''}
  <section class="next-run"><p class="eyebrow">YOUR NEXT RUN · A SIMPLE COMPARISON</p><h3>Build evidence before changing your form</h3><ol><li><b>Start with your usual easy running.</b> Once settled, record 15–20 seconds at a steady speed. Note shoes, surface and how hard it feels on a 0–10 scale.</li><li><b>Verify the overlay.</b> Use the evidence buttons above. Disregard any observation whose points do not follow the body.</li><li><b>Repeat under the same conditions.</b> Save this baseline, then compare another recording at the same speed, camera position and surface. A repeatable difference is more useful than a single “perfect” frame.</li></ol>
  ${t.cadence?`<details><summary>Optional experiment: a small cadence change</summary><p>This is an experiment, not a correction diagnosed from your clip. Only try it if your counted cadence agrees with ${t.cadence.spm} steps/min and you are running comfortably without pain.</p><p>After settling into easy running, try 3 × 30 seconds at about <b>${Math.round(t.cadence.spm*1.05)} steps/min</b> (+5%), with 60 seconds at your normal rhythm between trials. Keep speed unchanged; let steps shorten naturally. Do not force a forefoot strike.</p><p>Compare comfort and effort immediately and the following day. Stop for pain or an awkward, forced stride. Keep the cue only if it feels comfortable repeatedly; neither a prettier video nor lower short-term heart rate proves better running economy.</p><p class="fine">This brief comparison is a product-designed trial, not a validated treatment protocol. <a href="https://pubmed.ncbi.nlm.nih.gov/31264286/" target="_blank" rel="noreferrer">Research on cadence retraining</a> supports that cadence can change; it does not prove this cue will improve your performance.</p></details>`:''}</section>
@@ -141,6 +158,8 @@ function renderTechnique(r){
  <details class="report-limits"><summary>What this report cannot tell you</summary>${t.limitations.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}<p class="fine">A visual difference is not proof of faster or more economical running. Pain or injury rehabilitation needs an individual clinical assessment.</p></details></article>`;
 }
 $('#reports').addEventListener('click',async e=>{
+ const review=e.target.closest('[data-apply-review]');
+ if(review){const card=review.closest('.finding'),finding=reports.find(r=>r.angle===review.dataset.view)?.technique?.findings.find(f=>f.id===review.dataset.applyReview);if(!finding)return;const rating=card.querySelector('[data-review-rating]').value,note=card.querySelector('[data-review-note]').value.trim();if(!RATING_LABELS.includes(rating)){delete finding.review;}else finding.review={rating,note,source:'manual_review'};renderReports();return;}
  if(e.target.closest('[data-refresh-comparison]')){renderReports();return;}
  const moment=e.target.closest('[data-moment]');
  if(moment&&!busy&&!loadingClip){try{if(active!==moment.dataset.view)await preview(moment.dataset.view);video.pause();await seek(Number(moment.dataset.moment));draw();video.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){status(err.message);}return;}
