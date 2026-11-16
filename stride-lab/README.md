@@ -11,15 +11,15 @@ npm run dev
 npm test
 ```
 
-Choose side, front, and/or rear clips. Normal-speed H.264 MP4 is recommended; actual MOV/HEVC support depends on the browser. Maximum 300 MB per clip; full duration sampled at 30 Hz. Clips under 5 seconds are rejected. Analysis uses GPU with CPU fallback, supports cancellation, displays landmarks, and exports JSON observations with research links.
+Choose side, front, and/or rear clips. Normal-speed H.264 MP4 is recommended; actual MOV/HEVC support depends on the browser. Maximum 300 MB per clip; full duration sampled at the selected 30/60/120 Hz rate, capped by per-file encoded source frame rate. Clips under 5 seconds are rejected. Analysis uses GPU with CPU fallback, supports cancellation, displays landmarks, and exports JSON observations with research links.
 
 ## Scope and scientific limits
 
-The prototype estimates side-view cadence from signed ankle-separation periodicity, projected median torso tilt, and front/rear projected pelvis-line tilt. Pixel aspect ratio is accounted for. Quality gates require 80% usable frames and at least 150 usable samples. Cadence needs an uninterrupted section, strong autocorrelation, and opposite half-cycle correlation. These are engineering heuristics, not validated clinical accuracy thresholds. Short gaps suppress cadence rather than compressing the timeline. Fixed camera alignment and user-selected view are assumed, not detected. A non-running rhythmic movement could still satisfy the heuristic. No automated action classifier is included.
+The prototype estimates side-view cadence from visible-leg ankle–hip periodicity, projected median torso tilt, visible knee range, recovery geometry, and front/rear projected pelvis-line tilt. Pixel aspect ratio is accounted for. Regional quality gates require 80% usable frames and at least five seconds of elapsed recording. Cadence needs an uninterrupted section, strong autocorrelation, and opposite half-cycle correlation. These are engineering heuristics, not validated clinical accuracy thresholds. Short gaps suppress cadence rather than compressing the timeline. Fixed camera alignment and user-selected view are assumed, not detected. A non-running rhythmic movement could still satisfy the heuristic. No automated action classifier is included.
 
 No oxygen-cost model, running economy score, injury probability, contact time, force estimate, or calibrated 3D reconstruction is claimed. Different recordings are analyzed independently, not triangulated. No automatic "ideal" cadence or foot-strike correction. Recommendations are deterministic evidence-linked explanations, not an LLM interpretation. The optional calculator computes oxygen cost from user-supplied steady-state relative VO2 and speed: VO2 × 60 / km/h.
 
-## Research reviewed 2026-11-10
+## Research reviewed 2026-11-16
 
 - Van Hooren et al., 2024 systematic review/meta-analysis: https://pubmed.ncbi.nlm.nih.gov/38446400/ — observational associations do not establish effects of changing form.
 - 2026 OpenCap running kinematics validity/reliability study: https://pubmed.ncbi.nlm.nih.gov/41418503/ — another system's validation must not be transferred to this prototype.
@@ -73,3 +73,22 @@ The report evaluates torso and each leg separately, so an obscured far leg no lo
 A next-run plan supports a repeatable baseline and an optional modest cadence experiment after manual verification. Comfort and perceived effort are self-reported, not inferred. Explicitly saved baselines stay in browser localStorage; no video or pose coordinates are saved there. Comparisons require matching view, recorded speed within 0.2 km/h, and surface. Click Update comparison after entering a new effort rating. Report JSON and browser print/PDF are available.
 
 Commercial readiness remains unproven: no customer has yet validated usefulness or willingness to pay. Measurements are still experimental, and a coach-reviewed set of real recreational-runner clips is needed before claiming personalized corrective accuracy.
+
+
+## Assisted running-lab workflow (2026-11-16)
+
+See [measurement and validation specification](docs/RUNNING_LAB_SPEC.md). Side-view reports now include leg recovery and late-swing suggestions. Use the video and sample-step controls to locate first shoe contact, choose the leg and visible strike category, and confirm. The report then measures ankle position relative to the hip, knee flexion and torso tilt and captures an annotated frame. These are assisted 2D observations, not force-platform measurements. Analysis offers 30/60/120 samples per second, capped by per-file encoded frame rate; full laboratory equivalence requires the validation listed in the spec.
+
+
+Timing controls offer 30/60/120 samples per second, capped by each file’s encoded frame rate. Pinned Mediabunny 1.66.0 reads uploaded files locally through BlobSource and WebCodecs. Actual decoded presentation timestamps and durations are exported independently of requested sampling targets. Evidence images use those decoded frames. No frame-rate entry is required. Original normal-speed files are required: encoded timing does not establish camera capture speed, detect every slow-motion edit or prove unique image content.
+
+
+Repeated contact reports summarize left/right separately, with medians, ranges and reviewer-classified strike counts. Three distinct measured events per leg are required for numerical interpretation. Matched baseline comparisons include contact medians only when both sessions meet that requirement. Evidence images focus on the runner with a full-frame toggle; no automatic energy-efficiency grade is assigned to recovery height or landing position.
+
+
+Automatic event research and validation: research/EVENT_VALIDATION.md records running-specific algorithms, why their validation does not transfer directly, and the reference-event protocol. Run `python3 research/event_validation.py INPUT.json OUTPUT.json` to evaluate timestamped predictions against explicit reviewed references. No user video is transmitted, no untrusted model/pickle is loaded, and a synthetic pass never approves clinical deployment.
+
+An optional collapsed experimental phase preview adds knee-extension-based contact/toe-off suggestions with estimated geometry. It is an independent research prototype, not a validated detector. Its source flags prevent candidate events from populating reviewed-contact summaries. Reference data access findings are recorded in research/validation-sources/access-audit.json.
+
+
+Reviewed contacts now support manual four-point shoe-to-surface angle measurement with a zoomable decoded frame. The report retains an annotated screenshot and exports source-pixel annotations, timestamp, angle and a +/-2-pixel placement-sensitivity range. Strike category remains separately reviewer supplied; no marker-derived cutoff or economy grade is applied. Images stay in session memory. Method definitions, capture protocol, evidence register and outstanding validation requirements are in [docs/RUNNING_LAB_SPEC.md](docs/RUNNING_LAB_SPEC.md), also available through the app’s specification link.

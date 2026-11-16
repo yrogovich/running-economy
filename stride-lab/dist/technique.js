@@ -1,14 +1,18 @@
-import {cadenceFromSignal,SOURCES} from './metrics.js';
-import {screenedPoints} from './tracking.js';
+import {estimatePhases} from './phase-estimates.js?v=shoe1-20261116';
+import {summarizeContacts} from './contact-summary.js?v=shoe1-20261116';
+import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
+import {recoveryFinding,suggestContacts} from './lab.js?v=shoe1-20261116';
+import {cadenceFromSignal,SOURCES} from './metrics.js?v=shoe1-20261116';
+import {screenedPoints} from './tracking.js?v=shoe1-20261116';
 const q=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.floor((xs.length-1)*p)];
 const good=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>.01&&p.x<.99&&p.y>.01&&p.y<.99&&p.visibility>=.65;
 function longestRun(frames,ids){let best=[],run=[];for(const f of frames){if(f.points&&ids.every(i=>good(f.points[i]))){run.push(f);}else{if(run.length>best.length)best=run;run=[];}}return run.length>best.length?run:best;}
-function region(frames,ids){const valid=frames.filter(f=>f.points&&ids.every(i=>good(f.points[i])));return {valid,coverage:frames.length?valid.length/frames.length:0,ready:valid.length>=150&&valid.length/frames.length>=.8};}
+function region(frames,ids){const valid=frames.filter(f=>f.points&&ids.every(i=>good(f.points[i])));return {valid,coverage:frames.length?valid.length/frames.length:0,ready:hasDuration(frames)&&valid.length/frames.length>=.8};}
 const moment=(rows,value)=>rows.reduce((a,b)=>Math.abs(b.value-value)<Math.abs(a.value-value)?b:a).t;
 export function techniqueReport(raw,angle,width,height,context={}){
  const frames=raw.map(f=>({...f,points:screenedPoints(f.points,width,height)})),aspect=width/height;
  const torso=region(frames,[11,12,23,24]),left=region(frames,[23,25,27]),right=region(frames,[24,26,28]);
- const result={version:1,angle,context:{speedKmh:context.speedKmh??null,surface:context.surface??'unknown',averageHeartRateBpm:context.averageHeartRateBpm??null},duration:raw.at(-1)?.t??0,coverage:{torso:torso.coverage,leftLeg:left.coverage,rightLeg:right.coverage},findings:[],cadence:null,priority:null};
+ const result={version:1,angle,context:{speedKmh:context.speedKmh??null,surface:context.surface??'unknown',timing:context.timing??null,averageHeartRateBpm:context.averageHeartRateBpm??null},duration:raw.at(-1)?.t??0,coverage:{torso:torso.coverage,leftLeg:left.coverage,rightLeg:right.coverage},findings:[],cadence:null,priority:null};
  if(angle==='side'){
   const candidates=[];
   for(const [name,hip,knee,ankle] of [['left',23,25,27],['right',24,26,28]]){
@@ -28,9 +32,10 @@ export function techniqueReport(raw,angle,width,height,context={}){
  if(angle==='side'){
   const legs=[['left',[23,25,27]],['right',[24,26,28]]].map(([name,ids])=>({name,ids,...region(frames,ids)})).filter(r=>r.ready).sort((a,b)=>b.coverage-a.coverage);
   if(legs.length){const leg=legs[0],rows=leg.valid.map(f=>{const [a,b,c]=leg.ids.map(i=>f.points[i]);const u=[(a.x-b.x)*aspect,a.y-b.y],v=[(c.x-b.x)*aspect,c.y-b.y];const den=Math.hypot(...u)*Math.hypot(...v);return {t:f.t,value:den>1e-6?Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/den)))*180/Math.PI:NaN};}).filter(r=>Number.isFinite(r.value));
-   if(rows.length>=150){const values=rows.map(r=>r.value),lo=q(values,.1),hi=q(values,.9);result.findings.push({id:`knee-${leg.name}`,title:`${leg.name==='left'?'Left':'Right'} knee motion`,value:Math.round(hi)-Math.round(lo),unit:'° span',range:[+lo.toFixed(0),+hi.toFixed(0)],coverage:leg.coverage,time:moment(rows,lo),explanation:`Projected knee bend spans ${lo.toFixed(0)}–${hi.toFixed(0)}° in the middle 80% of tracked frames. 180° means straight. This includes the whole stride, not just landing.`,meaning:'This lets you inspect how that leg folds and extends. It is not a landing angle, a stiffness measure, or a target for more knee lift.',action:'Review a representative bent-knee frame. If the knee or ankle point slips off the leg, disregard this observation. A front or rear view adds context but does not create a 3D measurement.',source:SOURCES.validation});}
+   if(hasDuration(frames)&&rows.length/frames.length>=.8){const values=rows.map(r=>r.value),lo=q(values,.1),hi=q(values,.9);result.findings.push({id:`knee-${leg.name}`,title:`${leg.name==='left'?'Left':'Right'} knee motion`,value:Math.round(hi)-Math.round(lo),unit:'° span',range:[+lo.toFixed(0),+hi.toFixed(0)],coverage:leg.coverage,time:moment(rows,lo),explanation:`Projected knee bend spans ${lo.toFixed(0)}–${hi.toFixed(0)}° in the middle 80% of tracked frames. 180° means straight. This includes the whole stride, not just landing.`,meaning:'This lets you inspect how that leg folds and extends. It is not a landing angle, a stiffness measure, or a target for more knee lift.',action:'Review a representative bent-knee frame. If the knee or ankle point slips off the leg, disregard this observation. A front or rear view adds context but does not create a 3D measurement.',source:SOURCES.validation});}
   }
  }
+ if(angle==='side'){for(const side of ['left','right']){const finding=recoveryFinding(frames,side,width,height);if(finding)result.findings.push(finding);}result.phaseEstimates=estimatePhases(frames,width,height);result.contactCandidates=['left','right'].flatMap(side=>suggestContacts(frames,side,width/height)).slice(0,24);}
  result.priority=result.cadence?'Verify your rhythm, then compare one small change':result.findings.length?'Keep your natural stride and build a repeatable baseline':'Get a recording that can support useful feedback';
  result.limitations=['No impact force, ground-contact time, overstriding diagnosis, injury prediction or economy score is inferred.','Tracking checks are heuristic; verify the overlay. Independent angles are not synchronized 3D.'];
  return result;
@@ -40,6 +45,8 @@ export function compareTechnique(current,previous){
  if(!Number.isFinite(current.context.speedKmh)||!Number.isFinite(previous.context?.speedKmh))return {compatible:false,reason:'Record speed for both sessions to compare technique at a similar pace.'};
  if(Math.abs(current.context.speedKmh-previous.context.speedKmh)>.2||current.context.surface!==previous.context.surface)return {compatible:false,reason:'Match speed (within 0.2 km/h) and surface before comparing. This matching tolerance is a product rule, not physiological equivalence.'};
  const changes=current.findings.flatMap(f=>{const old=previous.findings?.find(p=>p.id===f.id);return old&&Number.isFinite(old.value)?[{title:f.title,delta:+(f.value-old.value).toFixed(1),unit:f.unit}]:[]});
+ const currentContacts=summarizeContacts(current.contacts??[]),previousContacts=summarizeContacts(previous.contacts??[]);
+ for(const side of currentContacts){const old=previousContacts.find(s=>s.side===side.side);if(!side.ready||!old?.ready)continue;for(const [key,measure] of Object.entries(side.measures)){const prior=old.measures[key];if(measure.count<3||prior?.count<3||!Number.isFinite(measure.median)||!Number.isFinite(prior?.median))continue;changes.push({title:`${side.side==='left'?'Left':'Right'} contact median: ${measure.title}`,delta:+(measure.median-prior.median).toFixed(1),unit:measure.unit});}}
  if(Number.isFinite(current.selfReport?.effort)&&Number.isFinite(previous.selfReport?.effort))changes.push({title:'Your reported effort',delta:current.selfReport.effort-previous.selfReport.effort,unit:'/10'});
  return {compatible:true,changes,reason:'Descriptive changes only. Match shoes, camera, warm-up and effort; differences do not establish improvement.'};
 }

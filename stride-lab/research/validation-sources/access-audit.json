@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-11-16",
+  "zenodoRecord": 19720803,
+  "url": "https://zenodo.org/records/19720803",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "archives": [
+    {
+      "name": "02_markerbased_data.zip",
+      "metadataBytesFetched": 13936,
+      "fileCount": 99,
+      "videoFiles": 0
+    },
+    {
+      "name": "03_markerless_data.zip",
+      "metadataBytesFetched": 42647,
+      "fileCount": 294,
+      "videoFiles": 0
+    }
+  ],
+  "inspectedPair": {
+    "subjectCode": "02",
+    "action": "Walk_8km",
+    "referenceFileType": "TRC marker coordinates",
+    "referenceFrames": 14495,
+    "referenceRateHeaderHz": 120,
+    "markerCount": 38,
+    "markerlessFileType": "CSV",
+    "markerlessColumns": [
+      "frame",
+      "person",
+      "keypoint",
+      "x",
+      "y",
+      "confidence",
+      "subject_id",
+      "view_type",
+      "action_type",
+      "original_filename"
+    ]
+  },
+  "supportsOurVideoPipelineValidation": false,
+  "reason": "No raw video files in inspected released archives; processed YOLO coordinates are not this app\u2019s MediaPipe output. Camera mapping and synchronization are not established by filename matching.",
+  "bioCv": {
+    "url": "https://researchdata.bath.ac.uk/1258/",
+    "access": "request_and_terms_required",
+    "requestSent": false,
+    "termsAccepted": false,
+    "downloaded": false
+  }
+}

@@ -1,4 +1,5 @@
-import {screenedPoints} from './tracking.js';
+import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
+import {screenedPoints} from './tracking.js?v=shoe1-20261116';
 export const SOURCES = {
  economy: 'https://pubmed.ncbi.nlm.nih.gov/38446400/',
  cadence: 'https://link.springer.com/article/10.1186/s40798-026-01120-y',
@@ -11,7 +12,7 @@ const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
 const quantile = (xs,q) => [...xs].sort((a,b)=>a-b)[Math.floor((xs.length-1)*q)];
 export function cadenceFromSignal(samples) {
  // Require regular sampling and adequate duration. Do not compress missing frames.
- if(samples.length < 150 || samples.some(s=>!Number.isFinite(s.value))) return null;
+ if(!hasDuration(samples) || samples.some(s=>!Number.isFinite(s.value))) return null;
  const dt = (samples.at(-1).t-samples[0].t)/(samples.length-1);
  if(dt<=0 || dt>0.055 || samples.some((s,i)=>i && Math.abs(s.t-samples[i-1].t-dt)>dt*.3)) return null;
  const center=mean(samples.map(s=>s.value)), x=samples.map(s=>s.value-center);
@@ -39,7 +40,7 @@ export function analyzeFrames(frames, angle, width, height) {
  const valid=frames.filter(f=>f.points && required.every(i=>{const p=f.points[i];return p && p.visibility>=.65 && p.x>.01&&p.x<.99&&p.y>.01&&p.y<.99;}));
  const coverage=frames.length?valid.length/frames.length:0;
  const base={angle,coverage,sampledFrames:frames.length,usableFrames:valid.length,duration:frames.at(-1)?.t??0,cadence:null,trunk:null,pelvis:null};
- if(coverage<.8 || valid.length<150) return {...base,usable:false};
+ if(coverage<.8 || !hasDuration(frames) || valid.length<.8*frames.length) return {...base,usable:false};
  const aspect=width/height;
  const tilt=valid.map(f=>{const p=f.points,sx=(p[11].x+p[12].x)/2,sy=(p[11].y+p[12].y)/2,hx=(p[23].x+p[24].x)/2,hy=(p[23].y+p[24].y)/2;return Math.atan2(Math.abs(sx-hx)*aspect,Math.abs(sy-hy))*180/Math.PI;});
  const pelvis=valid.map(f=>{const p=f.points;return Math.atan2(Math.abs(p[23].y-p[24].y),Math.abs(p[23].x-p[24].x)*aspect)*180/Math.PI;});

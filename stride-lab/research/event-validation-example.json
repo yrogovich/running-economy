@@ -1,0 +1,23 @@
+{
+  "schema": "stride-lab.event-validation.v1",
+  "toleranceSeconds": 0.033,
+  "trials": [{
+    "trialCode": "synthetic-smoke-only",
+    "runnerCode": "synthetic-001",
+    "predictedEvents": [
+      {"time": 1.01, "side": "left", "kind": "initial_contact"},
+      {"time": 1.02, "side": "left", "kind": "initial_contact"},
+      {"time": 1.8, "side": "left", "kind": "initial_contact"}
+    ],
+    "reference": {
+      "method": "synthetic",
+      "reviewed": true,
+      "offsetToVideoSeconds": 0,
+      "events": [
+        {"time": 1, "side": "left", "kind": "initial_contact"},
+        {"time": 1.8, "side": "left", "kind": "initial_contact"},
+        {"time": 2.6, "side": "left", "kind": "initial_contact"}
+      ]
+    }
+  }]
+}

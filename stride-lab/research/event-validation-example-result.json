@@ -1,0 +1,61 @@
+{
+  "schema": "stride-lab.event-evaluation.v1",
+  "toleranceSeconds": 0.033,
+  "referenceMethods": [
+    "synthetic"
+  ],
+  "trialCount": 1,
+  "runnerCount": 1,
+  "trials": [
+    {
+      "trialCode": "synthetic-smoke-only",
+      "runnerCode": "synthetic-001",
+      "referenceMethod": "synthetic",
+      "metrics": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "matchedMaeMs": 5.000000000000004,
+        "matchedBiasMs": 5.000000000000004,
+        "matchedRmseMs": 7.071067811865482
+      },
+      "matches": [
+        {
+          "side": "left",
+          "kind": "initial_contact",
+          "predictedTime": 1.01,
+          "referenceTime": 1,
+          "errorMs": 10.000000000000009
+        },
+        {
+          "side": "left",
+          "kind": "initial_contact",
+          "predictedTime": 1.8,
+          "referenceTime": 1.8,
+          "errorMs": 0.0
+        }
+      ]
+    }
+  ],
+  "runnerMetrics": [
+    {
+      "runnerCode": "synthetic-001",
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "matchedMaeMs": 5.000000000000004,
+      "matchedBiasMs": 5.000000000000004,
+      "matchedRmseMs": 7.071067811865482
+    }
+  ],
+  "deploymentApproved": false,
+  "limitations": [
+    "Reference reviewed is an attestation, not independent verification.",
+    "Timing error is conditional on matched events; inspect precision and recall together.",
+    "Synthetic references test software only. Expert video is not force-platform truth.",
+    "No clinical accuracy threshold is supplied by this evaluator. Set protocol before collecting test data."
+  ]
+}

@@ -18,6 +18,15 @@ export function screenedPoints(points, width, height, minimumVisibility=.65) {
 }
 export function frameAtTime(frames,time) {
  if(!frames?.length || !Number.isFinite(time))return null;
- const i=Math.min(frames.length-1,Math.round(time*30)), frame=frames[i];
- return frame && Math.abs(frame.t-time)<=1/30 ? frame : null;
+ let lo=0,hi=frames.length-1;
+ while(lo<hi){const mid=Math.floor((lo+hi)/2);if(frames[mid].t<time)lo=mid+1;else hi=mid;}
+ let i=lo;if(i>0&&Math.abs(frames[i-1].t-time)<Math.abs(frames[i].t-time))i--;
+ const spacing=frames.length>1?(frames.at(-1).t-frames[0].t)/(frames.length-1):0;
+ return Math.abs(frames[i].t-time)<=spacing+1e-6?frames[i]:null;
+}
+export function adjacentFrameTime(frames,time,direction){
+ if(!frames?.length||!Number.isFinite(time))return null;
+ if(direction>0)return frames.find(f=>f.t>time+1e-5)?.t??frames.at(-1).t;
+ for(let i=frames.length-1;i>=0;i--)if(frames[i].t<time-1e-5)return frames[i].t;
+ return frames[0].t;
 }

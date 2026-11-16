@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import {screenedPoints} from '../dist/tracking.js';
+import {suggestContacts} from '../dist/lab.js';
+const c=JSON.parse(fs.readFileSync(new URL('../output/playwright/native-running-export.json',import.meta.url)) ).clips[0];
+const frames=c.frames.map(f=>({t:f.decodedPresentationTimeSeconds,points:screenedPoints(f.landmarks,c.width,c.height)}));
+const y=frames.map(f=>f.points&&(f.points[23].y+f.points[24].y)/2);
+const smooth=y.map((_,i)=>i>1&&i<y.length-2&&y.slice(i-2,i+3).every(Number.isFinite)?y.slice(i-2,i+3).reduce((a,b)=>a+b)/5:null);
+const velocity=smooth.map((_,i)=>i>2&&i<smooth.length-3&&Number.isFinite(smooth[i-1])&&Number.isFinite(smooth[i+1])?(smooth[i+1]-smooth[i-1])/(frames[i+1].t-frames[i-1].t):null);
+const pelvis=[];for(let i=4;i<velocity.length-4;i++)if(velocity[i]>0&&velocity[i]>velocity[i-1]&&velocity[i]>=velocity[i+1]&&(!pelvis.length||frames[i].t-pelvis.at(-1)>.25))pelvis.push(frames[i].t);
+const ankle=['left','right'].flatMap(side=>suggestContacts(frames,side,c.width/c.height));
+const disagreements=ankle.map(e=>Math.min(...pelvis.map(t=>Math.abs(t-e.time)))*1000).sort((a,b)=>a-b);
+const out={input:'local public E3V-K5 fixture, native decoded export',duration:10,frames:frames.length,pelvisMethod:'Experimental projected hip-midpoint y: 5-sample moving average, central derivative, positive local maxima separated by 0.25 seconds. Not a reproduction of 3D PDVP.',pelvisCandidateTimes:pelvis,ankleMethod:'Existing late-swing ankle–hip maximum suggestions',ankleCandidates:ankle,nearestCandidateDisagreementMs:{median:disagreements[Math.floor(disagreements.length/2)],min:Math.min(...disagreements),max:Math.max(...disagreements)},referenceAvailable:false,deploymentApproved:false,interpretation:'Disagreement between proxies is not timing error against truth. No source accuracy transfers to this 2D prototype.'};
+fs.writeFileSync(new URL('./event-method-audit.json',import.meta.url),JSON.stringify(out,null,2));
+console.log(JSON.stringify({ankleCandidates:ankle.length,pelvisCandidates:pelvis.length,disagreement:out.nearestCandidateDisagreementMs,referenceAvailable:false}));

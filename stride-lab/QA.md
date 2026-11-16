@@ -58,3 +58,66 @@ The screenshot `preview.jpg` records the desktop empty state, not an analyzed at
 - Each supported finding captures its actual video frame locally after seeking, highlights the relevant joint chain, and includes a timestamp and review-area legend. Images are kept in clip memory and printed with the report, not saved into baseline storage or JSON pose exports.
 - Five rating labels are supported for explicit manual technique review, with reviewer notes escaped and labeled as manual. Automatic five-level ratings describe tracking coverage only. Technique defaults to Not enough evidence; no good/bad cadence or angle cutoffs were fabricated.
 - 25 tests pass and app syntax passes. Tests cover rating boundaries, invalid inputs, side-specific joint highlights, aspect-ratio preservation and decoded timestamp attribution. New screenshots/review UI have not yet been verified in a real browser.
+
+
+## Event-based lab specification increment — 2026-11-16
+
+- Added source-linked research/specification at docs/RUNNING_LAB_SPEC.md, also served at dist/running-lab-spec.md. It names implemented quantities, contact-review requirements, heuristic thresholds and remaining lab-equivalence validation.
+- Added unvalidated late-swing suggestions, explicit reviewer-confirmed initial contact, contact ankle–hip offset, knee flexion, torso angle, foot-landmark angle and reviewer-observed foot-strike category. Contact screenshots snap to the measured timestamp. No automatic heel/forefoot category is derived from skeleton angle.
+- Added highest-ankle recovery proxy with knee flexion at that moment. Real cached fixture: 65° knee flexion at 6.63 seconds; 12 left-side late-swing suggestions. These are functional outputs without ground-truth accuracy validation.
+- Technique defaults now describe a successful measurement rather than saying Not enough evidence on every card. Manual ratings remain clearly attributed.
+- 31 unit tests pass; syntax passes. Tests include mirror invariance, missing/degenerate joints, unconfirmed-contact rejection and angle convention. Browser QA complete for the assisted workflow: analyzed the real fixture, rendered four annotated findings, opened a phase suggestion, confirmed a temporary contact, observed its measurements/image, advanced one sample to 0.366666s, and removed the QA contact. The confirmation exercised the workflow, not reference event accuracy. Screenshot: output/playwright/contact-review-20261116.jpg. Only console error observed was missing favicon; MediaPipe emitted its expected delegate warnings. The methods-link addition was made after this browser load and has not been clicked.
+
+
+## Sampling and timing increment — 2026-11-16
+
+- Removed hard-coded 30 Hz indexing from pose playback, contact stepping, contact timing metadata and validation exports. Binary nearest-timestamp lookup supports fractional and high rates. Five-second gates now use elapsed time rather than sample count.
+- 35 tests pass; app syntax passes. Tests cover source-rate capping, required declaration for high-rate analysis, fractional rates, duration gates and timing export fields.
+- Browser QA exposed stale context-module caching; versioned all local module imports together and retested successfully.
+- Known synthetic 5-second 60 fps black H.264 video: requested 120 Hz, effective 60 Hz. Browser completed with zero findings. Export readback: 300 frames, t=0 through 4.983333s, 0 poses; requested/effective/source rates and unverified user-reported provenance preserved. One MediaPipe warning; no console errors.
+- This verifies sampling orchestration, not native frame identity or contact accuracy. Source rate remains user-reported; all angles share its declaration. Native timestamp-preserving decoding, automatic source-rate verification and slow-motion handling remain open.
+
+
+## Native decoding increment — 2026-11-16
+
+- Pinned/bundled Mediabunny 1.66.0 (MPL-2.0 notice and source/build pointer retained) and moved pose analysis to WebCodecs decoded samples. Per-clip encoded frame timing replaces manual source-rate entry. Distinct presentation timestamps and frame durations are exported separately from sampling requests.
+- Browser: known 60 fps / 5-second H.264 fixture detected as constant 60 fps with 300 probed frames. Requested 120 Hz yielded 300 distinct decoded timestamps, no poses/findings; first 0, last 4.983333s, duration 1/60 per frame.
+- Browser: real 10-second runner fixture detected as 30 fps / 300 frames, with 300 unique strictly increasing decoded times. Four findings rendered with annotated decoded images: cadence 148, torso median 13.0°, knee range 119–165°, recovery flexion 66° at 4.166667s. Differences from seek-based output are not an accuracy benchmark.
+- 37 unit tests pass, including decoded timestamp/export provenance and actual-timestamp review stepping across unequal frame intervals. App syntax passes. Last stepping adjustment has unit coverage but has not been rechecked in browser.
+- Browser: known 120 fps / 5-second H.264 fixture automatically detected 600 encoded frames and produced 600 distinct decoded timestamps from 0 to 4.991666s. No poses were produced. Export saved at output/playwright/native-120fps-export.json. Encoded timing does not prove unique pixel content, original sensor capture speed or contact validity. Rotated, variable-rate, unsupported codecs and long high-speed clips need further QA. No reference lab measurements were obtained.
+
+
+## Repeated-contact interpretation and readable evidence — 2026-11-16
+
+- Runner-focused crop preserves source aspect ratio and remaps overlay coordinates. Full-frame toggle verified in browser. Annotated contact frames include a neutral dashed hip projection; it is not centre of mass or an ideal target.
+- Per-side contact summaries require three distinct reviewer-confirmed events for numerical interpretation. A 0.35-second same-side duplicate guard prevents nearby re-clicks from counting independently. Missing metrics/categories are not imputed.
+- Browser: three temporary QA review events produced medians/ranges (ankle offset 22.5%, knee bend 14.2°, torso tilt 14.3°). No strike class was assigned. These were workflow tests, not reference initial-contact annotations. All temporary contacts were removed after capture.
+- Screenshot artifacts: output/playwright/recovery-closeup-20261116.jpg and repeated-contacts-qa-20261116.jpg. No console errors; two MediaPipe warnings.
+- 42 unit tests pass. Crop bounds, independent-event counting, mixed classes/missing measures, and comparison gating verified. New repeated-contact comparison has unit coverage; browser baseline comparison for this increment remains unverified.
+- Clinical reference accuracy and automated strike classification remain open.
+
+
+## Automatic-contact research and validation gate — 2026-11-16
+
+- Reviewed running-specific FootNet and pelvis-velocity papers and source/data access. Did not transfer 3D/IMU performance claims to 2D pose tracks. Walking-only validation was excluded as running evidence.
+- Reproducible cached-clip audit: 12 ankle late-swing suggestions, 24 projected-pelvis derivative peaks; nearest-proxy disagreement median 133 ms (range 100–167 ms). There is no independent event truth, so these are not accuracy measurements. No new detector was deployed.
+- Added JSON-only reference-event evaluator: explicit source/clock alignment, one-to-one matching, FP/FN preservation, matched-only timing metrics and runner-level results. Eight evaluation tests pass, including duplicates, side/type isolation, clock offset and non-greedy matching. Synthetic end-to-end example produced TP=2, FP=1, FN=1; deploymentApproved=false.
+- Existing 42 app tests unchanged by this research increment. Full laboratory event validity still requires independent reference data.
+
+## Independent-source audit and experimental phase preview — 2026-11-16
+
+- BioCV archive owner confirms request/terms access. No access request sent, agreement accepted or recording downloaded.
+- Open Zenodo latest record 19720803 inspected via bounded ZIP ranges: 99 TRC and 294 CSV files, no videos in those two archives. One matched running-named text pair inspected; source headers and key columns recorded in research/validation-sources/access-audit.json. Not a validation of MediaPipe/video tracking.
+- Added independent experimental knee-extension estimator, inspired by a 2026 academic prototype study. Opt-in collapsed preview displays estimated phase timestamp, knee bend and ankle–hip position. It uses distinct source flags; candidates cannot enter confirmed-contact summaries. No foot-strike or efficiency grade is generated.
+- 45 app tests and 8 reference-evaluator tests pass. Phase tests cover mirrored coordinates, stationary/missing input and separation from reviewed events.
+- Browser real runner fixture: 24 events (12 pairs), preview/table rendered with uncertainty and source link. Inspect first candidate sought 0.433333s as expected. No console errors; two MediaPipe warnings. Screenshot: output/playwright/experimental-phase-view-20261116.jpg.
+- These are prototype outputs, not timing accuracy measurements. Independent running-reference validation remains open.
+
+
+## Manual shoe/surface measurement — 2026-11-16
+
+- 48 JavaScript tests and 8 reference-event evaluator tests pass. New tests verify bilateral toe-up sign, reversed surface endpoint order, camera-roll correction, degenerate geometry rejection, annotation provenance and deterministic placement sensitivity.
+- Browser tested locally with the existing public running fixture: analyzed clip, created a temporary unclassified review entry, opened the four-point dialog, selected surface/sole points, switched full-frame/foot crop, saved and downloaded the report. Source dimensions were 856×480; the QA marks yielded 3.3° and a -2.1° to 9.2° +/-2-pixel placement range. These approximate marks and selected time are UI test data, not expert contact truth or an assessment of the runner.
+- Export contains four original-pixel points, image dimensions, timestamp, method source URL and manual_shoe_surface provenance. Strike remains Not visually classified; report JSON contains no embedded image.
+- Browser QA exposed a global overlay-canvas style conflict; scoped that rule to #overlay and repeated the flow successfully. Screenshot inspected: output/playwright/shoe-angle-qa-20261116.jpg. Temporary contact removed after QA.
+- No console errors; MediaPipe emitted delegate warnings. No data left the local app. This verifies UI/calculations, not angle accuracy, lab equivalence or metabolic economy. Print pagination, mobile touch layout, rotated/VFR codec coverage and independent running-reference validation remain unverified.

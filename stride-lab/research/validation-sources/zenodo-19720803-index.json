@@ -1,0 +1,2419 @@
+{
+  "record": 19720803,
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "files": [
+    {
+      "archive": "02_markerbased_data.zip",
+      "url": "https://zenodo.org/api/records/19720803/files/02_markerbased_data.zip/content",
+      "archiveBytes": 654187990,
+      "metadataBytesFetched": 13936,
+      "entries": [
+        {
+          "name": "02_markerbased_data/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/01/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/01/HighKnees.trc",
+          "bytes": 7602437,
+          "compressedBytes": 3095470
+        },
+        {
+          "name": "02_markerbased_data/01/JumpingJacks.trc",
+          "bytes": 7771514,
+          "compressedBytes": 3208954
+        },
+        {
+          "name": "02_markerbased_data/01/Lunges.trc",
+          "bytes": 15287749,
+          "compressedBytes": 6226336
+        },
+        {
+          "name": "02_markerbased_data/01/Squat.trc",
+          "bytes": 15242793,
+          "compressedBytes": 5947251
+        },
+        {
+          "name": "02_markerbased_data/02/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/02/HighKnees.trc",
+          "bytes": 7843069,
+          "compressedBytes": 3246080
+        },
+        {
+          "name": "02_markerbased_data/02/JumpingJacks.trc",
+          "bytes": 7753162,
+          "compressedBytes": 3217181
+        },
+        {
+          "name": "02_markerbased_data/02/Lunges.trc",
+          "bytes": 15601550,
+          "compressedBytes": 6392016
+        },
+        {
+          "name": "02_markerbased_data/02/Squat.trc",
+          "bytes": 15451121,
+          "compressedBytes": 6142577
+        },
+        {
+          "name": "02_markerbased_data/02/Walk_2km.trc",
+          "bytes": 15677852,
+          "compressedBytes": 6244464
+        },
+        {
+          "name": "02_markerbased_data/02/Walk_5km.trc",
+          "bytes": 15777891,
+          "compressedBytes": 6353866
+        },
+        {
+          "name": "02_markerbased_data/02/Walk_8km.trc",
+          "bytes": 15472608,
+          "compressedBytes": 6258184
+        },
+        {
+          "name": "02_markerbased_data/03/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/03/HighKnees.trc",
+          "bytes": 8010971,
+          "compressedBytes": 3330017
+        },
+        {
+          "name": "02_markerbased_data/03/JumpingJacks.trc",
+          "bytes": 7770446,
+          "compressedBytes": 3196330
+        },
+        {
+          "name": "02_markerbased_data/03/Lunges.trc",
+          "bytes": 12439789,
+          "compressedBytes": 5138531
+        },
+        {
+          "name": "02_markerbased_data/03/Walk_2km.trc",
+          "bytes": 15910089,
+          "compressedBytes": 6382219
+        },
+        {
+          "name": "02_markerbased_data/03/Walk_5km.trc",
+          "bytes": 16138702,
+          "compressedBytes": 6572124
+        },
+        {
+          "name": "02_markerbased_data/04/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/04/JumpingJacks.trc",
+          "bytes": 8020605,
+          "compressedBytes": 3323351
+        },
+        {
+          "name": "02_markerbased_data/04/Lunges.trc",
+          "bytes": 15727255,
+          "compressedBytes": 6508181
+        },
+        {
+          "name": "02_markerbased_data/04/Squat.trc",
+          "bytes": 15580208,
+          "compressedBytes": 6265904
+        },
+        {
+          "name": "02_markerbased_data/04/Walk_8km.trc",
+          "bytes": 15941960,
+          "compressedBytes": 6549342
+        },
+        {
+          "name": "02_markerbased_data/05/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/05/HighKnees.trc",
+          "bytes": 8020605,
+          "compressedBytes": 3291836
+        },
+        {
+          "name": "02_markerbased_data/05/JumpingJacks.trc",
+          "bytes": 7842066,
+          "compressedBytes": 3242828
+        },
+        {
+          "name": "02_markerbased_data/05/Lunges.trc",
+          "bytes": 15703969,
+          "compressedBytes": 6474205
+        },
+        {
+          "name": "02_markerbased_data/05/Squat.trc",
+          "bytes": 15719440,
+          "compressedBytes": 6229235
+        },
+        {
+          "name": "02_markerbased_data/05/Walk_2km.trc",
+          "bytes": 15830973,
+          "compressedBytes": 6455715
+        },
+        {
+          "name": "02_markerbased_data/05/Walk_8km.trc",
+          "bytes": 15849301,
+          "compressedBytes": 6562627
+        },
+        {
+          "name": "02_markerbased_data/06/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/06/HighKnees.trc",
+          "bytes": 7779171,
+          "compressedBytes": 3224466
+        },
+        {
+          "name": "02_markerbased_data/06/JumpingJacks.trc",
+          "bytes": 7747994,
+          "compressedBytes": 3221252
+        },
+        {
+          "name": "02_markerbased_data/06/Lunges.trc",
+          "bytes": 15704451,
+          "compressedBytes": 6443639
+        },
+        {
+          "name": "02_markerbased_data/06/Squat.trc",
+          "bytes": 15657322,
+          "compressedBytes": 6278130
+        },
+        {
+          "name": "02_markerbased_data/06/Walk_5km.trc",
+          "bytes": 16302054,
+          "compressedBytes": 6546663
+        },
+        {
+          "name": "02_markerbased_data/06/Walk_8km.trc",
+          "bytes": 16230356,
+          "compressedBytes": 6590396
+        },
+        {
+          "name": "02_markerbased_data/07/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/07/HighKnees.trc",
+          "bytes": 7860095,
+          "compressedBytes": 3221031
+        },
+        {
+          "name": "02_markerbased_data/07/JumpingJacks.trc",
+          "bytes": 7733032,
+          "compressedBytes": 3200187
+        },
+        {
+          "name": "02_markerbased_data/07/Lunges.trc",
+          "bytes": 15505248,
+          "compressedBytes": 6377310
+        },
+        {
+          "name": "02_markerbased_data/07/Squat.trc",
+          "bytes": 15559866,
+          "compressedBytes": 6180464
+        },
+        {
+          "name": "02_markerbased_data/07/Walk_2km.trc",
+          "bytes": 15712238,
+          "compressedBytes": 6371848
+        },
+        {
+          "name": "02_markerbased_data/07/Walk_8km.trc",
+          "bytes": 15752791,
+          "compressedBytes": 6543340
+        },
+        {
+          "name": "02_markerbased_data/08/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/08/HighKnees.trc",
+          "bytes": 7805714,
+          "compressedBytes": 3176276
+        },
+        {
+          "name": "02_markerbased_data/08/Squat.trc",
+          "bytes": 15466681,
+          "compressedBytes": 6195023
+        },
+        {
+          "name": "02_markerbased_data/08/Walk_2km.trc",
+          "bytes": 15651596,
+          "compressedBytes": 6379382
+        },
+        {
+          "name": "02_markerbased_data/08/Walk_5km.trc",
+          "bytes": 15587568,
+          "compressedBytes": 6426213
+        },
+        {
+          "name": "02_markerbased_data/08/Walk_8km.trc",
+          "bytes": 16274875,
+          "compressedBytes": 6761544
+        },
+        {
+          "name": "02_markerbased_data/09/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/09/HighKnees.trc",
+          "bytes": 7837784,
+          "compressedBytes": 3254064
+        },
+        {
+          "name": "02_markerbased_data/09/JumpingJacks.trc",
+          "bytes": 7861302,
+          "compressedBytes": 3263505
+        },
+        {
+          "name": "02_markerbased_data/09/Lunges.trc",
+          "bytes": 15772988,
+          "compressedBytes": 6469701
+        },
+        {
+          "name": "02_markerbased_data/09/Squat.trc",
+          "bytes": 15432185,
+          "compressedBytes": 6187496
+        },
+        {
+          "name": "02_markerbased_data/09/Walk_2km.trc",
+          "bytes": 15951091,
+          "compressedBytes": 6417947
+        },
+        {
+          "name": "02_markerbased_data/10/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/10/JumpingJacks.trc",
+          "bytes": 7793983,
+          "compressedBytes": 3230456
+        },
+        {
+          "name": "02_markerbased_data/10/Squat.trc",
+          "bytes": 15667156,
+          "compressedBytes": 6301411
+        },
+        {
+          "name": "02_markerbased_data/10/Walk_2km.trc",
+          "bytes": 15720001,
+          "compressedBytes": 6383735
+        },
+        {
+          "name": "02_markerbased_data/11/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/11/HighKnees.trc",
+          "bytes": 7819654,
+          "compressedBytes": 3256600
+        },
+        {
+          "name": "02_markerbased_data/11/JumpingJacks.trc",
+          "bytes": 7812137,
+          "compressedBytes": 3257102
+        },
+        {
+          "name": "02_markerbased_data/11/Squat.trc",
+          "bytes": 15598576,
+          "compressedBytes": 6280995
+        },
+        {
+          "name": "02_markerbased_data/11/Walk_8km.trc",
+          "bytes": 15750212,
+          "compressedBytes": 6524188
+        },
+        {
+          "name": "02_markerbased_data/12/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/12/Lunges.trc",
+          "bytes": 15585779,
+          "compressedBytes": 6484107
+        },
+        {
+          "name": "02_markerbased_data/12/Squat.trc",
+          "bytes": 16306699,
+          "compressedBytes": 6505524
+        },
+        {
+          "name": "02_markerbased_data/12/Walk_2km.trc",
+          "bytes": 24027596,
+          "compressedBytes": 6647466
+        },
+        {
+          "name": "02_markerbased_data/12/Walk_5km.trc",
+          "bytes": 15590442,
+          "compressedBytes": 6406448
+        },
+        {
+          "name": "02_markerbased_data/13/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/13/HighKnees.trc",
+          "bytes": 7774713,
+          "compressedBytes": 3229829
+        },
+        {
+          "name": "02_markerbased_data/13/JumpingJacks.trc",
+          "bytes": 7679364,
+          "compressedBytes": 3186152
+        },
+        {
+          "name": "02_markerbased_data/13/Squat.trc",
+          "bytes": 15459727,
+          "compressedBytes": 6217463
+        },
+        {
+          "name": "02_markerbased_data/13/Walk_2km.trc",
+          "bytes": 15883219,
+          "compressedBytes": 6416114
+        },
+        {
+          "name": "02_markerbased_data/13/Walk_8km.trc",
+          "bytes": 15922648,
+          "compressedBytes": 6618444
+        },
+        {
+          "name": "02_markerbased_data/14/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/14/JumpingJacks.trc",
+          "bytes": 7902992,
+          "compressedBytes": 3285464
+        },
+        {
+          "name": "02_markerbased_data/14/Lunges.trc",
+          "bytes": 15593840,
+          "compressedBytes": 6509914
+        },
+        {
+          "name": "02_markerbased_data/14/Squat.trc",
+          "bytes": 15595080,
+          "compressedBytes": 6283466
+        },
+        {
+          "name": "02_markerbased_data/14/Walk_8km.trc",
+          "bytes": 16029219,
+          "compressedBytes": 6639188
+        },
+        {
+          "name": "02_markerbased_data/15/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/15/JumpingJacks.trc",
+          "bytes": 8203382,
+          "compressedBytes": 3372041
+        },
+        {
+          "name": "02_markerbased_data/15/Lunges.trc",
+          "bytes": 15673410,
+          "compressedBytes": 6438285
+        },
+        {
+          "name": "02_markerbased_data/15/Squat.trc",
+          "bytes": 15632114,
+          "compressedBytes": 6296867
+        },
+        {
+          "name": "02_markerbased_data/15/Walk_8km.trc",
+          "bytes": 15963697,
+          "compressedBytes": 6629782
+        },
+        {
+          "name": "02_markerbased_data/16/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/16/HighKnees.trc",
+          "bytes": 15989204,
+          "compressedBytes": 7232939
+        },
+        {
+          "name": "02_markerbased_data/16/JumpingJacks.trc",
+          "bytes": 15440701,
+          "compressedBytes": 6965967
+        },
+        {
+          "name": "02_markerbased_data/16/Squat.trc",
+          "bytes": 30340107,
+          "compressedBytes": 13630134
+        },
+        {
+          "name": "02_markerbased_data/16/Walk_2km.trc",
+          "bytes": 29571543,
+          "compressedBytes": 13265624
+        },
+        {
+          "name": "02_markerbased_data/16/Walk_5km.trc",
+          "bytes": 29568259,
+          "compressedBytes": 13334190
+        },
+        {
+          "name": "02_markerbased_data/16/Walk_8km.trc",
+          "bytes": 30087284,
+          "compressedBytes": 13612515
+        },
+        {
+          "name": "02_markerbased_data/17/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/17/HighKnees.trc",
+          "bytes": 15828785,
+          "compressedBytes": 7143669
+        },
+        {
+          "name": "02_markerbased_data/17/JumpingJacks.trc",
+          "bytes": 15648670,
+          "compressedBytes": 7048090
+        },
+        {
+          "name": "02_markerbased_data/17/Lunges.trc",
+          "bytes": 31197421,
+          "compressedBytes": 14031621
+        },
+        {
+          "name": "02_markerbased_data/18/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/18/HighKnees.trc",
+          "bytes": 15799821,
+          "compressedBytes": 7135425
+        },
+        {
+          "name": "02_markerbased_data/18/JumpingJacks.trc",
+          "bytes": 15699435,
+          "compressedBytes": 7092615
+        },
+        {
+          "name": "02_markerbased_data/18/Lunges.trc",
+          "bytes": 31893864,
+          "compressedBytes": 14411446
+        },
+        {
+          "name": "02_markerbased_data/18/Squat.trc",
+          "bytes": 32202056,
+          "compressedBytes": 14489107
+        },
+        {
+          "name": "02_markerbased_data/19/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/19/HighKnees.trc",
+          "bytes": 15677927,
+          "compressedBytes": 7073829
+        },
+        {
+          "name": "02_markerbased_data/19/JumpingJacks.trc",
+          "bytes": 15850646,
+          "compressedBytes": 7157962
+        },
+        {
+          "name": "02_markerbased_data/19/Lunges.trc",
+          "bytes": 31611108,
+          "compressedBytes": 14243065
+        },
+        {
+          "name": "02_markerbased_data/19/Squat.trc",
+          "bytes": 32005020,
+          "compressedBytes": 14395326
+        },
+        {
+          "name": "02_markerbased_data/19/Walk_2km.trc",
+          "bytes": 30058582,
+          "compressedBytes": 13494748
+        },
+        {
+          "name": "02_markerbased_data/19/Walk_8km.trc",
+          "bytes": 30219550,
+          "compressedBytes": 13681264
+        },
+        {
+          "name": "02_markerbased_data/20/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/20/HighKnees.trc",
+          "bytes": 15909346,
+          "compressedBytes": 7183023
+        },
+        {
+          "name": "02_markerbased_data/20/JumpingJacks.trc",
+          "bytes": 15677004,
+          "compressedBytes": 7071886
+        },
+        {
+          "name": "02_markerbased_data/20/Squat.trc",
+          "bytes": 32240270,
+          "compressedBytes": 14506483
+        },
+        {
+          "name": "02_markerbased_data/21/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "02_markerbased_data/21/JumpingJacks.trc",
+          "bytes": 7904062,
+          "compressedBytes": 3290311
+        },
+        {
+          "name": "02_markerbased_data/21/Lunges.trc",
+          "bytes": 15557787,
+          "compressedBytes": 6467705
+        },
+        {
+          "name": "02_markerbased_data/21/Squat.trc",
+          "bytes": 15619884,
+          "compressedBytes": 6303975
+        },
+        {
+          "name": "02_markerbased_data/21/Walk_2km.trc",
+          "bytes": 15673642,
+          "compressedBytes": 6373169
+        },
+        {
+          "name": "02_markerbased_data/21/Walk_8km.trc",
+          "bytes": 15753832,
+          "compressedBytes": 6544642
+        }
+      ]
+    },
+    {
+      "archive": "03_markerless_data.zip",
+      "url": "https://zenodo.org/api/records/19720803/files/03_markerless_data.zip/content",
+      "archiveBytes": 485784479,
+      "metadataBytesFetched": 42647,
+      "entries": [
+        {
+          "name": "03_markerless_data/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/01/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/01/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/01/front/HighKnees.csv",
+          "bytes": 2329406,
+          "compressedBytes": 900772
+        },
+        {
+          "name": "03_markerless_data/01/front/JumpingJacks.csv",
+          "bytes": 2374808,
+          "compressedBytes": 916198
+        },
+        {
+          "name": "03_markerless_data/01/front/Lunges.csv",
+          "bytes": 4754842,
+          "compressedBytes": 1832852
+        },
+        {
+          "name": "03_markerless_data/01/front/Squat.csv",
+          "bytes": 4945762,
+          "compressedBytes": 1788373
+        },
+        {
+          "name": "03_markerless_data/01/front/Walk_2km.csv",
+          "bytes": 9817477,
+          "compressedBytes": 3534057
+        },
+        {
+          "name": "03_markerless_data/01/front/Walk_5km.csv",
+          "bytes": 4903994,
+          "compressedBytes": 1783243
+        },
+        {
+          "name": "03_markerless_data/01/front/Walk_8km.csv",
+          "bytes": 4923209,
+          "compressedBytes": 1803849
+        },
+        {
+          "name": "03_markerless_data/01/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/01/side/HighKnees.csv",
+          "bytes": 2332800,
+          "compressedBytes": 910573
+        },
+        {
+          "name": "03_markerless_data/01/side/JumpingJacks.csv",
+          "bytes": 2339660,
+          "compressedBytes": 911319
+        },
+        {
+          "name": "03_markerless_data/01/side/Lunges.csv",
+          "bytes": 4762389,
+          "compressedBytes": 1857943
+        },
+        {
+          "name": "03_markerless_data/01/side/Squat.csv",
+          "bytes": 9894917,
+          "compressedBytes": 3640708
+        },
+        {
+          "name": "03_markerless_data/01/side/Walk_2km.csv",
+          "bytes": 4960751,
+          "compressedBytes": 1813047
+        },
+        {
+          "name": "03_markerless_data/01/side/Walk_5km.csv",
+          "bytes": 4893844,
+          "compressedBytes": 1790411
+        },
+        {
+          "name": "03_markerless_data/01/side/Walk_8km.csv",
+          "bytes": 4912695,
+          "compressedBytes": 1800271
+        },
+        {
+          "name": "03_markerless_data/02/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/02/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/02/front/HighKnees.csv",
+          "bytes": 2377250,
+          "compressedBytes": 917302
+        },
+        {
+          "name": "03_markerless_data/02/front/JumpingJacks.csv",
+          "bytes": 2340446,
+          "compressedBytes": 903038
+        },
+        {
+          "name": "03_markerless_data/02/front/Lunges.csv",
+          "bytes": 4814919,
+          "compressedBytes": 1836196
+        },
+        {
+          "name": "03_markerless_data/02/front/Squat.csv",
+          "bytes": 4898124,
+          "compressedBytes": 1775593
+        },
+        {
+          "name": "03_markerless_data/02/front/Walk_2km.csv",
+          "bytes": 4926313,
+          "compressedBytes": 1794526
+        },
+        {
+          "name": "03_markerless_data/02/front/Walk_5km.csv",
+          "bytes": 4887704,
+          "compressedBytes": 1774658
+        },
+        {
+          "name": "03_markerless_data/02/front/Walk_8km.csv",
+          "bytes": 4884502,
+          "compressedBytes": 1782405
+        },
+        {
+          "name": "03_markerless_data/02/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/02/side/HighKnees.csv",
+          "bytes": 2323780,
+          "compressedBytes": 903534
+        },
+        {
+          "name": "03_markerless_data/02/side/JumpingJacks.csv",
+          "bytes": 4817421,
+          "compressedBytes": 1853738
+        },
+        {
+          "name": "03_markerless_data/02/side/Lunges.csv",
+          "bytes": 3741748,
+          "compressedBytes": 1456267
+        },
+        {
+          "name": "03_markerless_data/02/side/Squat.csv",
+          "bytes": 5048655,
+          "compressedBytes": 1854652
+        },
+        {
+          "name": "03_markerless_data/02/side/Walk_2km.csv",
+          "bytes": 10017766,
+          "compressedBytes": 3653954
+        },
+        {
+          "name": "03_markerless_data/02/side/Walk_5km.csv",
+          "bytes": 4966972,
+          "compressedBytes": 1829034
+        },
+        {
+          "name": "03_markerless_data/02/side/Walk_8km.csv",
+          "bytes": 4993867,
+          "compressedBytes": 1839451
+        },
+        {
+          "name": "03_markerless_data/03/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/03/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/03/front/HighKnees.csv",
+          "bytes": 4921731,
+          "compressedBytes": 1884751
+        },
+        {
+          "name": "03_markerless_data/03/front/JumpingJacks.csv",
+          "bytes": 2471714,
+          "compressedBytes": 911964
+        },
+        {
+          "name": "03_markerless_data/03/front/Lunges.csv",
+          "bytes": 4095760,
+          "compressedBytes": 1568311
+        },
+        {
+          "name": "03_markerless_data/03/front/Squat.csv",
+          "bytes": 4891646,
+          "compressedBytes": 1792891
+        },
+        {
+          "name": "03_markerless_data/03/front/Walk_2km.csv",
+          "bytes": 4940134,
+          "compressedBytes": 1791260
+        },
+        {
+          "name": "03_markerless_data/03/front/Walk_5km.csv",
+          "bytes": 4920814,
+          "compressedBytes": 1782037
+        },
+        {
+          "name": "03_markerless_data/03/front/Walk_8km.csv",
+          "bytes": 4907402,
+          "compressedBytes": 1795489
+        },
+        {
+          "name": "03_markerless_data/03/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/03/side/HighKnees.csv",
+          "bytes": 2311788,
+          "compressedBytes": 887939
+        },
+        {
+          "name": "03_markerless_data/03/side/JumpingJacks.csv",
+          "bytes": 2379409,
+          "compressedBytes": 923136
+        },
+        {
+          "name": "03_markerless_data/03/side/Lunges.csv",
+          "bytes": 3715314,
+          "compressedBytes": 1447607
+        },
+        {
+          "name": "03_markerless_data/03/side/Squat.csv",
+          "bytes": 10056252,
+          "compressedBytes": 3702437
+        },
+        {
+          "name": "03_markerless_data/03/side/Walk_2km.csv",
+          "bytes": 10482195,
+          "compressedBytes": 3729750
+        },
+        {
+          "name": "03_markerless_data/03/side/Walk_5km.csv",
+          "bytes": 10099308,
+          "compressedBytes": 3715006
+        },
+        {
+          "name": "03_markerless_data/03/side/Walk_8km.csv",
+          "bytes": 4951112,
+          "compressedBytes": 1836645
+        },
+        {
+          "name": "03_markerless_data/04/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/04/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/04/front/HighKnees.csv",
+          "bytes": 2341801,
+          "compressedBytes": 901058
+        },
+        {
+          "name": "03_markerless_data/04/front/JumpingJacks.csv",
+          "bytes": 2354942,
+          "compressedBytes": 909234
+        },
+        {
+          "name": "03_markerless_data/04/front/Lunges.csv",
+          "bytes": 4705731,
+          "compressedBytes": 1800980
+        },
+        {
+          "name": "03_markerless_data/04/front/Squat.csv",
+          "bytes": 4937542,
+          "compressedBytes": 1793809
+        },
+        {
+          "name": "03_markerless_data/04/front/Walk_2km.csv",
+          "bytes": 4917101,
+          "compressedBytes": 1779796
+        },
+        {
+          "name": "03_markerless_data/04/front/Walk_5km.csv",
+          "bytes": 4946802,
+          "compressedBytes": 1797866
+        },
+        {
+          "name": "03_markerless_data/04/front/Walk_8km.csv",
+          "bytes": 4910573,
+          "compressedBytes": 1794982
+        },
+        {
+          "name": "03_markerless_data/04/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/04/side/HighKnees.csv",
+          "bytes": 2321602,
+          "compressedBytes": 905302
+        },
+        {
+          "name": "03_markerless_data/04/side/JumpingJacks.csv",
+          "bytes": 2352734,
+          "compressedBytes": 907696
+        },
+        {
+          "name": "03_markerless_data/04/side/Lunges.csv",
+          "bytes": 4699470,
+          "compressedBytes": 1835291
+        },
+        {
+          "name": "03_markerless_data/04/side/Squat.csv",
+          "bytes": 4918719,
+          "compressedBytes": 1817968
+        },
+        {
+          "name": "03_markerless_data/04/side/Walk_2km.csv",
+          "bytes": 4881647,
+          "compressedBytes": 1781007
+        },
+        {
+          "name": "03_markerless_data/04/side/Walk_5km.csv",
+          "bytes": 4922390,
+          "compressedBytes": 1803534
+        },
+        {
+          "name": "03_markerless_data/04/side/Walk_8km.csv",
+          "bytes": 4903131,
+          "compressedBytes": 1800228
+        },
+        {
+          "name": "03_markerless_data/05/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/05/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/05/front/HighKnees.csv",
+          "bytes": 2826265,
+          "compressedBytes": 960719
+        },
+        {
+          "name": "03_markerless_data/05/front/JumpingJacks.csv",
+          "bytes": 2735025,
+          "compressedBytes": 935185
+        },
+        {
+          "name": "03_markerless_data/05/front/Lunges.csv",
+          "bytes": 5545844,
+          "compressedBytes": 1909460
+        },
+        {
+          "name": "03_markerless_data/05/front/Squat.csv",
+          "bytes": 5178760,
+          "compressedBytes": 1850343
+        },
+        {
+          "name": "03_markerless_data/05/front/Walk_2km.csv",
+          "bytes": 5196171,
+          "compressedBytes": 1840468
+        },
+        {
+          "name": "03_markerless_data/05/front/Walk_5km.csv",
+          "bytes": 5173005,
+          "compressedBytes": 1850953
+        },
+        {
+          "name": "03_markerless_data/05/front/Walk_8km.csv",
+          "bytes": 5173956,
+          "compressedBytes": 1861322
+        },
+        {
+          "name": "03_markerless_data/05/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/05/side/HighKnees.csv",
+          "bytes": 2783042,
+          "compressedBytes": 957814
+        },
+        {
+          "name": "03_markerless_data/05/side/JumpingJacks.csv",
+          "bytes": 2750881,
+          "compressedBytes": 938661
+        },
+        {
+          "name": "03_markerless_data/05/side/Lunges.csv",
+          "bytes": 5561401,
+          "compressedBytes": 1876385
+        },
+        {
+          "name": "03_markerless_data/05/side/Squat.csv",
+          "bytes": 5180075,
+          "compressedBytes": 1871079
+        },
+        {
+          "name": "03_markerless_data/05/side/Walk_2km.csv",
+          "bytes": 5181452,
+          "compressedBytes": 1840085
+        },
+        {
+          "name": "03_markerless_data/05/side/Walk_5km.csv",
+          "bytes": 5166944,
+          "compressedBytes": 1851154
+        },
+        {
+          "name": "03_markerless_data/05/side/Walk_8km.csv",
+          "bytes": 5187257,
+          "compressedBytes": 1863462
+        },
+        {
+          "name": "03_markerless_data/06/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/06/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/06/front/HighKnees.csv",
+          "bytes": 2730577,
+          "compressedBytes": 925571
+        },
+        {
+          "name": "03_markerless_data/06/front/JumpingJacks.csv",
+          "bytes": 2730166,
+          "compressedBytes": 931832
+        },
+        {
+          "name": "03_markerless_data/06/front/Lunges.csv",
+          "bytes": 5526259,
+          "compressedBytes": 1878370
+        },
+        {
+          "name": "03_markerless_data/06/front/Squat.csv",
+          "bytes": 5145152,
+          "compressedBytes": 1841522
+        },
+        {
+          "name": "03_markerless_data/06/front/Walk_2km.csv",
+          "bytes": 5173323,
+          "compressedBytes": 1825750
+        },
+        {
+          "name": "03_markerless_data/06/front/Walk_5km.csv",
+          "bytes": 5179167,
+          "compressedBytes": 1831847
+        },
+        {
+          "name": "03_markerless_data/06/front/Walk_8km.csv",
+          "bytes": 5171485,
+          "compressedBytes": 1839035
+        },
+        {
+          "name": "03_markerless_data/06/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/06/side/HighKnees.csv",
+          "bytes": 2777635,
+          "compressedBytes": 955209
+        },
+        {
+          "name": "03_markerless_data/06/side/JumpingJacks.csv",
+          "bytes": 2750067,
+          "compressedBytes": 939290
+        },
+        {
+          "name": "03_markerless_data/06/side/Lunges.csv",
+          "bytes": 5601993,
+          "compressedBytes": 1930630
+        },
+        {
+          "name": "03_markerless_data/06/side/Squat.csv",
+          "bytes": 5198800,
+          "compressedBytes": 1886004
+        },
+        {
+          "name": "03_markerless_data/06/side/Walk_2km.csv",
+          "bytes": 5209584,
+          "compressedBytes": 1858843
+        },
+        {
+          "name": "03_markerless_data/06/side/Walk_5km.csv",
+          "bytes": 5214489,
+          "compressedBytes": 1874547
+        },
+        {
+          "name": "03_markerless_data/06/side/Walk_8km.csv",
+          "bytes": 5216038,
+          "compressedBytes": 1879169
+        },
+        {
+          "name": "03_markerless_data/07/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/07/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/07/front/HighKnees.csv",
+          "bytes": 2857691,
+          "compressedBytes": 964642
+        },
+        {
+          "name": "03_markerless_data/07/front/JumpingJacks.csv",
+          "bytes": 2866534,
+          "compressedBytes": 970724
+        },
+        {
+          "name": "03_markerless_data/07/front/Lunges.csv",
+          "bytes": 5653093,
+          "compressedBytes": 1923845
+        },
+        {
+          "name": "03_markerless_data/07/front/Squat.csv",
+          "bytes": 5152576,
+          "compressedBytes": 1829233
+        },
+        {
+          "name": "03_markerless_data/07/front/Walk_2km.csv",
+          "bytes": 5173869,
+          "compressedBytes": 1826880
+        },
+        {
+          "name": "03_markerless_data/07/front/Walk_5km.csv",
+          "bytes": 5181432,
+          "compressedBytes": 1837353
+        },
+        {
+          "name": "03_markerless_data/07/front/Walk_8km.csv",
+          "bytes": 5164449,
+          "compressedBytes": 1841385
+        },
+        {
+          "name": "03_markerless_data/07/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/07/side/HighKnees.csv",
+          "bytes": 2844278,
+          "compressedBytes": 964872
+        },
+        {
+          "name": "03_markerless_data/07/side/JumpingJacks.csv",
+          "bytes": 2755104,
+          "compressedBytes": 939788
+        },
+        {
+          "name": "03_markerless_data/07/side/Lunges.csv",
+          "bytes": 5515074,
+          "compressedBytes": 1855525
+        },
+        {
+          "name": "03_markerless_data/07/side/Squat.csv",
+          "bytes": 5165912,
+          "compressedBytes": 1872515
+        },
+        {
+          "name": "03_markerless_data/07/side/Walk_2km.csv",
+          "bytes": 5181577,
+          "compressedBytes": 1840168
+        },
+        {
+          "name": "03_markerless_data/07/side/Walk_5km.csv",
+          "bytes": 5162052,
+          "compressedBytes": 1851804
+        },
+        {
+          "name": "03_markerless_data/07/side/Walk_8km.csv",
+          "bytes": 5169941,
+          "compressedBytes": 1850549
+        },
+        {
+          "name": "03_markerless_data/08/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/08/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/08/front/HighKnees.csv",
+          "bytes": 2752466,
+          "compressedBytes": 929279
+        },
+        {
+          "name": "03_markerless_data/08/front/JumpingJacks.csv",
+          "bytes": 2761238,
+          "compressedBytes": 942892
+        },
+        {
+          "name": "03_markerless_data/08/front/Lunges.csv",
+          "bytes": 4329844,
+          "compressedBytes": 1458990
+        },
+        {
+          "name": "03_markerless_data/08/front/Squat.csv",
+          "bytes": 5127119,
+          "compressedBytes": 1829090
+        },
+        {
+          "name": "03_markerless_data/08/front/Walk_2km.csv",
+          "bytes": 5181652,
+          "compressedBytes": 1825892
+        },
+        {
+          "name": "03_markerless_data/08/front/Walk_5km.csv",
+          "bytes": 5178932,
+          "compressedBytes": 1839713
+        },
+        {
+          "name": "03_markerless_data/08/front/Walk_8km.csv",
+          "bytes": 5175530,
+          "compressedBytes": 1848277
+        },
+        {
+          "name": "03_markerless_data/08/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/08/side/HighKnees.csv",
+          "bytes": 2750570,
+          "compressedBytes": 937964
+        },
+        {
+          "name": "03_markerless_data/08/side/JumpingJacks.csv",
+          "bytes": 2781962,
+          "compressedBytes": 952544
+        },
+        {
+          "name": "03_markerless_data/08/side/Lunges.csv",
+          "bytes": 5031741,
+          "compressedBytes": 1727803
+        },
+        {
+          "name": "03_markerless_data/08/side/Squat.csv",
+          "bytes": 5150031,
+          "compressedBytes": 1878512
+        },
+        {
+          "name": "03_markerless_data/08/side/Walk_2km.csv",
+          "bytes": 5211266,
+          "compressedBytes": 1860004
+        },
+        {
+          "name": "03_markerless_data/08/side/Walk_5km.csv",
+          "bytes": 5185569,
+          "compressedBytes": 1863726
+        },
+        {
+          "name": "03_markerless_data/08/side/Walk_8km.csv",
+          "bytes": 5276068,
+          "compressedBytes": 1900435
+        },
+        {
+          "name": "03_markerless_data/09/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/09/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/09/front/HighKnees.csv",
+          "bytes": 2772959,
+          "compressedBytes": 940601
+        },
+        {
+          "name": "03_markerless_data/09/front/JumpingJacks.csv",
+          "bytes": 2761238,
+          "compressedBytes": 942759
+        },
+        {
+          "name": "03_markerless_data/09/front/Lunges.csv",
+          "bytes": 5539402,
+          "compressedBytes": 1863636
+        },
+        {
+          "name": "03_markerless_data/09/front/Squat.csv",
+          "bytes": 5150031,
+          "compressedBytes": 1878367
+        },
+        {
+          "name": "03_markerless_data/09/front/Walk_2km.csv",
+          "bytes": 5181652,
+          "compressedBytes": 1825957
+        },
+        {
+          "name": "03_markerless_data/09/front/Walk_5km.csv",
+          "bytes": 5178932,
+          "compressedBytes": 1839467
+        },
+        {
+          "name": "03_markerless_data/09/front/Walk_8km.csv",
+          "bytes": 5175530,
+          "compressedBytes": 1848451
+        },
+        {
+          "name": "03_markerless_data/09/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/09/side/HighKnees.csv",
+          "bytes": 2750570,
+          "compressedBytes": 938223
+        },
+        {
+          "name": "03_markerless_data/09/side/JumpingJacks.csv",
+          "bytes": 2723527,
+          "compressedBytes": 928879
+        },
+        {
+          "name": "03_markerless_data/09/side/Lunges.csv",
+          "bytes": 5031741,
+          "compressedBytes": 1727930
+        },
+        {
+          "name": "03_markerless_data/09/side/Squat.csv",
+          "bytes": 5171550,
+          "compressedBytes": 1882847
+        },
+        {
+          "name": "03_markerless_data/09/side/Walk_2km.csv",
+          "bytes": 5210914,
+          "compressedBytes": 1859786
+        },
+        {
+          "name": "03_markerless_data/09/side/Walk_5km.csv",
+          "bytes": 5203224,
+          "compressedBytes": 1864969
+        },
+        {
+          "name": "03_markerless_data/09/side/Walk_8km.csv",
+          "bytes": 5192348,
+          "compressedBytes": 1857591
+        },
+        {
+          "name": "03_markerless_data/10/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/10/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/10/front/HighKnees.csv",
+          "bytes": 2791159,
+          "compressedBytes": 941165
+        },
+        {
+          "name": "03_markerless_data/10/front/JumpingJacks.csv",
+          "bytes": 2774745,
+          "compressedBytes": 936413
+        },
+        {
+          "name": "03_markerless_data/10/front/Lunges.csv",
+          "bytes": 5567855,
+          "compressedBytes": 1864838
+        },
+        {
+          "name": "03_markerless_data/10/front/Squat.csv",
+          "bytes": 5203066,
+          "compressedBytes": 1840449
+        },
+        {
+          "name": "03_markerless_data/10/front/Walk_2km.csv",
+          "bytes": 5256088,
+          "compressedBytes": 1830143
+        },
+        {
+          "name": "03_markerless_data/10/front/Walk_5km.csv",
+          "bytes": 5241249,
+          "compressedBytes": 1831393
+        },
+        {
+          "name": "03_markerless_data/10/front/Walk_8km.csv",
+          "bytes": 5238196,
+          "compressedBytes": 1842906
+        },
+        {
+          "name": "03_markerless_data/10/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/10/side/HighKnees.csv",
+          "bytes": 2779885,
+          "compressedBytes": 951346
+        },
+        {
+          "name": "03_markerless_data/10/side/JumpingJacks.csv",
+          "bytes": 2770357,
+          "compressedBytes": 936285
+        },
+        {
+          "name": "03_markerless_data/10/side/Lunges.csv",
+          "bytes": 5531925,
+          "compressedBytes": 1893301
+        },
+        {
+          "name": "03_markerless_data/10/side/Squat.csv",
+          "bytes": 5239130,
+          "compressedBytes": 1885520
+        },
+        {
+          "name": "03_markerless_data/10/side/Walk_2km.csv",
+          "bytes": 5244177,
+          "compressedBytes": 1851982
+        },
+        {
+          "name": "03_markerless_data/10/side/Walk_5km.csv",
+          "bytes": 5255503,
+          "compressedBytes": 1865077
+        },
+        {
+          "name": "03_markerless_data/10/side/Walk_8km.csv",
+          "bytes": 5237202,
+          "compressedBytes": 1854313
+        },
+        {
+          "name": "03_markerless_data/11/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/11/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/11/front/HighKnees.csv",
+          "bytes": 2804816,
+          "compressedBytes": 927391
+        },
+        {
+          "name": "03_markerless_data/11/front/JumpingJacks.csv",
+          "bytes": 2926345,
+          "compressedBytes": 972358
+        },
+        {
+          "name": "03_markerless_data/11/front/Lunges.csv",
+          "bytes": 5703131,
+          "compressedBytes": 1866750
+        },
+        {
+          "name": "03_markerless_data/11/front/Squat.csv",
+          "bytes": 5476497,
+          "compressedBytes": 1847521
+        },
+        {
+          "name": "03_markerless_data/11/front/Walk_2km.csv",
+          "bytes": 5595423,
+          "compressedBytes": 1831203
+        },
+        {
+          "name": "03_markerless_data/11/front/Walk_5km.csv",
+          "bytes": 5606487,
+          "compressedBytes": 1837288
+        },
+        {
+          "name": "03_markerless_data/11/front/Walk_8km.csv",
+          "bytes": 5593582,
+          "compressedBytes": 1848146
+        },
+        {
+          "name": "03_markerless_data/11/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/11/side/HighKnees.csv",
+          "bytes": 2819429,
+          "compressedBytes": 947557
+        },
+        {
+          "name": "03_markerless_data/11/side/JumpingJacks.csv",
+          "bytes": 2862759,
+          "compressedBytes": 953582
+        },
+        {
+          "name": "03_markerless_data/11/side/Lunges.csv",
+          "bytes": 5712070,
+          "compressedBytes": 1928781
+        },
+        {
+          "name": "03_markerless_data/11/side/Squat.csv",
+          "bytes": 5465587,
+          "compressedBytes": 1876642
+        },
+        {
+          "name": "03_markerless_data/11/side/Walk_2km.csv",
+          "bytes": 5606424,
+          "compressedBytes": 1856909
+        },
+        {
+          "name": "03_markerless_data/11/side/Walk_5km.csv",
+          "bytes": 5603433,
+          "compressedBytes": 1864126
+        },
+        {
+          "name": "03_markerless_data/11/side/Walk_8km.csv",
+          "bytes": 5616255,
+          "compressedBytes": 1877720
+        },
+        {
+          "name": "03_markerless_data/12/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/12/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/12/front/HighKnees.csv",
+          "bytes": 2865557,
+          "compressedBytes": 944142
+        },
+        {
+          "name": "03_markerless_data/12/front/JumpingJacks.csv",
+          "bytes": 2851080,
+          "compressedBytes": 945424
+        },
+        {
+          "name": "03_markerless_data/12/front/Lunges.csv",
+          "bytes": 5703581,
+          "compressedBytes": 1877146
+        },
+        {
+          "name": "03_markerless_data/12/front/Squat.csv",
+          "bytes": 5438913,
+          "compressedBytes": 1837097
+        },
+        {
+          "name": "03_markerless_data/12/front/Walk_2km.csv",
+          "bytes": 5621257,
+          "compressedBytes": 1839076
+        },
+        {
+          "name": "03_markerless_data/12/front/Walk_5km.csv",
+          "bytes": 5606844,
+          "compressedBytes": 1840633
+        },
+        {
+          "name": "03_markerless_data/12/front/Walk_8km.csv",
+          "bytes": 5618006,
+          "compressedBytes": 1861337
+        },
+        {
+          "name": "03_markerless_data/12/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/12/side/HighKnees.csv",
+          "bytes": 2848442,
+          "compressedBytes": 955726
+        },
+        {
+          "name": "03_markerless_data/12/side/JumpingJacks.csv",
+          "bytes": 2852949,
+          "compressedBytes": 950334
+        },
+        {
+          "name": "03_markerless_data/12/side/Lunges.csv",
+          "bytes": 5706863,
+          "compressedBytes": 1916351
+        },
+        {
+          "name": "03_markerless_data/12/side/Squat.csv",
+          "bytes": 5457251,
+          "compressedBytes": 1879255
+        },
+        {
+          "name": "03_markerless_data/12/side/Walk_2km.csv",
+          "bytes": 5633735,
+          "compressedBytes": 1872195
+        },
+        {
+          "name": "03_markerless_data/12/side/Walk_5km.csv",
+          "bytes": 5644477,
+          "compressedBytes": 1886313
+        },
+        {
+          "name": "03_markerless_data/12/side/Walk_8km.csv",
+          "bytes": 5626412,
+          "compressedBytes": 1886631
+        },
+        {
+          "name": "03_markerless_data/13/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/13/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/13/front/HighKnees.csv",
+          "bytes": 2837157,
+          "compressedBytes": 928329
+        },
+        {
+          "name": "03_markerless_data/13/front/JumpingJacks.csv",
+          "bytes": 2878303,
+          "compressedBytes": 953363
+        },
+        {
+          "name": "03_markerless_data/13/front/Lunges.csv",
+          "bytes": 5712725,
+          "compressedBytes": 1867829
+        },
+        {
+          "name": "03_markerless_data/13/front/Squat.csv",
+          "bytes": 5453393,
+          "compressedBytes": 1842040
+        },
+        {
+          "name": "03_markerless_data/13/front/Walk_2km.csv",
+          "bytes": 5606671,
+          "compressedBytes": 1826676
+        },
+        {
+          "name": "03_markerless_data/13/front/Walk_5km.csv",
+          "bytes": 5634203,
+          "compressedBytes": 1846858
+        },
+        {
+          "name": "03_markerless_data/13/front/Walk_8km.csv",
+          "bytes": 5647756,
+          "compressedBytes": 1865421
+        },
+        {
+          "name": "03_markerless_data/13/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/13/side/HighKnees.csv",
+          "bytes": 2814559,
+          "compressedBytes": 943974
+        },
+        {
+          "name": "03_markerless_data/13/side/JumpingJacks.csv",
+          "bytes": 2879945,
+          "compressedBytes": 955665
+        },
+        {
+          "name": "03_markerless_data/13/side/Lunges.csv",
+          "bytes": 4999046,
+          "compressedBytes": 1690035
+        },
+        {
+          "name": "03_markerless_data/13/side/Squat.csv",
+          "bytes": 5500166,
+          "compressedBytes": 1896885
+        },
+        {
+          "name": "03_markerless_data/13/side/Walk_2km.csv",
+          "bytes": 5623715,
+          "compressedBytes": 1863668
+        },
+        {
+          "name": "03_markerless_data/13/side/Walk_5km.csv",
+          "bytes": 5634468,
+          "compressedBytes": 1880167
+        },
+        {
+          "name": "03_markerless_data/13/side/Walk_8km.csv",
+          "bytes": 5641669,
+          "compressedBytes": 1890187
+        },
+        {
+          "name": "03_markerless_data/14/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/14/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/14/front/HighKnees.csv",
+          "bytes": 2867484,
+          "compressedBytes": 946602
+        },
+        {
+          "name": "03_markerless_data/14/front/JumpingJacks.csv",
+          "bytes": 2870540,
+          "compressedBytes": 951119
+        },
+        {
+          "name": "03_markerless_data/14/front/Lunges.csv",
+          "bytes": 5761809,
+          "compressedBytes": 1892642
+        },
+        {
+          "name": "03_markerless_data/14/front/Squat.csv",
+          "bytes": 5505879,
+          "compressedBytes": 1858358
+        },
+        {
+          "name": "03_markerless_data/14/front/Walk_2km.csv",
+          "bytes": 5597185,
+          "compressedBytes": 1846381
+        },
+        {
+          "name": "03_markerless_data/14/front/Walk_5km.csv",
+          "bytes": 5586842,
+          "compressedBytes": 1847369
+        },
+        {
+          "name": "03_markerless_data/14/front/Walk_8km.csv",
+          "bytes": 5608798,
+          "compressedBytes": 1867901
+        },
+        {
+          "name": "03_markerless_data/14/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/14/side/HighKnees.csv",
+          "bytes": 2868603,
+          "compressedBytes": 969294
+        },
+        {
+          "name": "03_markerless_data/14/side/JumpingJacks.csv",
+          "bytes": 2920788,
+          "compressedBytes": 971975
+        },
+        {
+          "name": "03_markerless_data/14/side/Lunges.csv",
+          "bytes": 4618838,
+          "compressedBytes": 1550227
+        },
+        {
+          "name": "03_markerless_data/14/side/Squat.csv",
+          "bytes": 5477440,
+          "compressedBytes": 1887860
+        },
+        {
+          "name": "03_markerless_data/14/side/Walk_2km.csv",
+          "bytes": 5610199,
+          "compressedBytes": 1867353
+        },
+        {
+          "name": "03_markerless_data/14/side/Walk_5km.csv",
+          "bytes": 5613614,
+          "compressedBytes": 1879858
+        },
+        {
+          "name": "03_markerless_data/14/side/Walk_8km.csv",
+          "bytes": 5626372,
+          "compressedBytes": 1890832
+        },
+        {
+          "name": "03_markerless_data/15/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/15/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/15/front/HighKnees.csv",
+          "bytes": 2901820,
+          "compressedBytes": 956538
+        },
+        {
+          "name": "03_markerless_data/15/front/JumpingJacks.csv",
+          "bytes": 2864481,
+          "compressedBytes": 946771
+        },
+        {
+          "name": "03_markerless_data/15/front/Lunges.csv",
+          "bytes": 5799040,
+          "compressedBytes": 1892821
+        },
+        {
+          "name": "03_markerless_data/15/front/Squat.csv",
+          "bytes": 5459586,
+          "compressedBytes": 1829396
+        },
+        {
+          "name": "03_markerless_data/15/front/Walk_2km.csv",
+          "bytes": 5602272,
+          "compressedBytes": 1828788
+        },
+        {
+          "name": "03_markerless_data/15/front/Walk_5km.csv",
+          "bytes": 5654559,
+          "compressedBytes": 1856427
+        },
+        {
+          "name": "03_markerless_data/15/front/Walk_8km.csv",
+          "bytes": 5630525,
+          "compressedBytes": 1867167
+        },
+        {
+          "name": "03_markerless_data/15/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/15/side/HighKnees.csv",
+          "bytes": 2827084,
+          "compressedBytes": 948805
+        },
+        {
+          "name": "03_markerless_data/15/side/JumpingJacks.csv",
+          "bytes": 2870013,
+          "compressedBytes": 956387
+        },
+        {
+          "name": "03_markerless_data/15/side/Lunges.csv",
+          "bytes": 5058799,
+          "compressedBytes": 1692708
+        },
+        {
+          "name": "03_markerless_data/15/side/Squat.csv",
+          "bytes": 5460331,
+          "compressedBytes": 1880854
+        },
+        {
+          "name": "03_markerless_data/15/side/Walk_2km.csv",
+          "bytes": 5577941,
+          "compressedBytes": 1848833
+        },
+        {
+          "name": "03_markerless_data/15/side/Walk_5km.csv",
+          "bytes": 5677426,
+          "compressedBytes": 1893483
+        },
+        {
+          "name": "03_markerless_data/15/side/Walk_8km.csv",
+          "bytes": 5629740,
+          "compressedBytes": 1884378
+        },
+        {
+          "name": "03_markerless_data/16/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/16/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/16/front/HighKnees.csv",
+          "bytes": 2836733,
+          "compressedBytes": 934518
+        },
+        {
+          "name": "03_markerless_data/16/front/JumpingJacks.csv",
+          "bytes": 2874955,
+          "compressedBytes": 953956
+        },
+        {
+          "name": "03_markerless_data/16/front/Lunges.csv",
+          "bytes": 5731000,
+          "compressedBytes": 1880032
+        },
+        {
+          "name": "03_markerless_data/16/front/Squat.csv",
+          "bytes": 5454938,
+          "compressedBytes": 1841606
+        },
+        {
+          "name": "03_markerless_data/16/front/Walk_2km.csv",
+          "bytes": 5612701,
+          "compressedBytes": 1829292
+        },
+        {
+          "name": "03_markerless_data/16/front/Walk_5km.csv",
+          "bytes": 5621565,
+          "compressedBytes": 1840634
+        },
+        {
+          "name": "03_markerless_data/16/front/Walk_8km.csv",
+          "bytes": 5616044,
+          "compressedBytes": 1858920
+        },
+        {
+          "name": "03_markerless_data/16/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/16/side/HighKnees.csv",
+          "bytes": 2859388,
+          "compressedBytes": 958305
+        },
+        {
+          "name": "03_markerless_data/16/side/JumpingJacks.csv",
+          "bytes": 2847918,
+          "compressedBytes": 950711
+        },
+        {
+          "name": "03_markerless_data/16/side/Lunges.csv",
+          "bytes": 5719270,
+          "compressedBytes": 1919821
+        },
+        {
+          "name": "03_markerless_data/16/side/Squat.csv",
+          "bytes": 5499523,
+          "compressedBytes": 1889893
+        },
+        {
+          "name": "03_markerless_data/16/side/Walk_2km.csv",
+          "bytes": 5614336,
+          "compressedBytes": 1863532
+        },
+        {
+          "name": "03_markerless_data/16/side/Walk_5km.csv",
+          "bytes": 5587979,
+          "compressedBytes": 1867803
+        },
+        {
+          "name": "03_markerless_data/16/side/Walk_8km.csv",
+          "bytes": 5637117,
+          "compressedBytes": 1891378
+        },
+        {
+          "name": "03_markerless_data/17/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/17/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/17/front/HighKnees.csv",
+          "bytes": 2872167,
+          "compressedBytes": 950684
+        },
+        {
+          "name": "03_markerless_data/17/front/JumpingJacks.csv",
+          "bytes": 2818219,
+          "compressedBytes": 935037
+        },
+        {
+          "name": "03_markerless_data/17/front/Lunges.csv",
+          "bytes": 5681283,
+          "compressedBytes": 1860808
+        },
+        {
+          "name": "03_markerless_data/17/front/Squat.csv",
+          "bytes": 5437887,
+          "compressedBytes": 1837616
+        },
+        {
+          "name": "03_markerless_data/17/front/Walk_2km.csv",
+          "bytes": 5636610,
+          "compressedBytes": 1842695
+        },
+        {
+          "name": "03_markerless_data/17/front/Walk_5km.csv",
+          "bytes": 5644642,
+          "compressedBytes": 1852209
+        },
+        {
+          "name": "03_markerless_data/17/front/Walk_8km.csv",
+          "bytes": 5637110,
+          "compressedBytes": 1863154
+        },
+        {
+          "name": "03_markerless_data/17/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/17/side/HighKnees.csv",
+          "bytes": 2870339,
+          "compressedBytes": 964450
+        },
+        {
+          "name": "03_markerless_data/17/side/JumpingJacks.csv",
+          "bytes": 2854112,
+          "compressedBytes": 951698
+        },
+        {
+          "name": "03_markerless_data/17/side/Lunges.csv",
+          "bytes": 5738908,
+          "compressedBytes": 1917218
+        },
+        {
+          "name": "03_markerless_data/17/side/Squat.csv",
+          "bytes": 5495299,
+          "compressedBytes": 1894850
+        },
+        {
+          "name": "03_markerless_data/17/side/Walk_2km.csv",
+          "bytes": 5645391,
+          "compressedBytes": 1867015
+        },
+        {
+          "name": "03_markerless_data/17/side/Walk_5km.csv",
+          "bytes": 5615568,
+          "compressedBytes": 1868166
+        },
+        {
+          "name": "03_markerless_data/17/side/Walk_8km.csv",
+          "bytes": 5631704,
+          "compressedBytes": 1893748
+        },
+        {
+          "name": "03_markerless_data/18/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/18/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/18/front/HighKnees.csv",
+          "bytes": 2427775,
+          "compressedBytes": 926549
+        },
+        {
+          "name": "03_markerless_data/18/front/JumpingJacks.csv",
+          "bytes": 2835697,
+          "compressedBytes": 941482
+        },
+        {
+          "name": "03_markerless_data/18/front/Lunges.csv",
+          "bytes": 5707623,
+          "compressedBytes": 1876496
+        },
+        {
+          "name": "03_markerless_data/18/front/Squat.csv",
+          "bytes": 5283410,
+          "compressedBytes": 1849966
+        },
+        {
+          "name": "03_markerless_data/18/front/Walk_2km.csv",
+          "bytes": 5604444,
+          "compressedBytes": 1843280
+        },
+        {
+          "name": "03_markerless_data/18/front/Walk_5km.csv",
+          "bytes": 5595908,
+          "compressedBytes": 1837953
+        },
+        {
+          "name": "03_markerless_data/18/front/Walk_8km.csv",
+          "bytes": 5600849,
+          "compressedBytes": 1848632
+        },
+        {
+          "name": "03_markerless_data/18/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/18/side/HighKnees.csv",
+          "bytes": 2856692,
+          "compressedBytes": 958184
+        },
+        {
+          "name": "03_markerless_data/18/side/JumpingJacks.csv",
+          "bytes": 2823675,
+          "compressedBytes": 944807
+        },
+        {
+          "name": "03_markerless_data/18/side/Lunges.csv",
+          "bytes": 5672332,
+          "compressedBytes": 1894400
+        },
+        {
+          "name": "03_markerless_data/18/side/Squat.csv",
+          "bytes": 5480734,
+          "compressedBytes": 1883708
+        },
+        {
+          "name": "03_markerless_data/18/side/Walk_2km.csv",
+          "bytes": 5585372,
+          "compressedBytes": 1850345
+        },
+        {
+          "name": "03_markerless_data/18/side/Walk_5km.csv",
+          "bytes": 5607392,
+          "compressedBytes": 1866328
+        },
+        {
+          "name": "03_markerless_data/18/side/Walk_8km.csv",
+          "bytes": 5604245,
+          "compressedBytes": 1873969
+        },
+        {
+          "name": "03_markerless_data/19/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/19/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/19/front/HighKnees.csv",
+          "bytes": 2839976,
+          "compressedBytes": 938776
+        },
+        {
+          "name": "03_markerless_data/19/front/JumpingJacks.csv",
+          "bytes": 5833713,
+          "compressedBytes": 1923635
+        },
+        {
+          "name": "03_markerless_data/19/front/Lunges.csv",
+          "bytes": 5719285,
+          "compressedBytes": 1871892
+        },
+        {
+          "name": "03_markerless_data/19/front/Squat.csv",
+          "bytes": 11064952,
+          "compressedBytes": 3710876
+        },
+        {
+          "name": "03_markerless_data/19/front/Walk_2km.csv",
+          "bytes": 11342599,
+          "compressedBytes": 3717697
+        },
+        {
+          "name": "03_markerless_data/19/front/Walk_5km.csv",
+          "bytes": 8318077,
+          "compressedBytes": 2754409
+        },
+        {
+          "name": "03_markerless_data/19/front/Walk_8km.csv",
+          "bytes": 11294914,
+          "compressedBytes": 3752627
+        },
+        {
+          "name": "03_markerless_data/19/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/19/side/HighKnees.csv",
+          "bytes": 5759619,
+          "compressedBytes": 1924427
+        },
+        {
+          "name": "03_markerless_data/19/side/JumpingJacks.csv",
+          "bytes": 2881042,
+          "compressedBytes": 961769
+        },
+        {
+          "name": "03_markerless_data/19/side/Lunges.csv",
+          "bytes": 5755042,
+          "compressedBytes": 1937847
+        },
+        {
+          "name": "03_markerless_data/19/side/Squat.csv",
+          "bytes": 5479412,
+          "compressedBytes": 1891013
+        },
+        {
+          "name": "03_markerless_data/19/side/Walk_2km.csv",
+          "bytes": 5613900,
+          "compressedBytes": 1862143
+        },
+        {
+          "name": "03_markerless_data/19/side/Walk_5km.csv",
+          "bytes": 5614967,
+          "compressedBytes": 1874295
+        },
+        {
+          "name": "03_markerless_data/19/side/Walk_8km.csv",
+          "bytes": 5612284,
+          "compressedBytes": 1880833
+        },
+        {
+          "name": "03_markerless_data/20/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/20/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/20/front/HighKnees.csv",
+          "bytes": 2855474,
+          "compressedBytes": 942434
+        },
+        {
+          "name": "03_markerless_data/20/front/JumpingJacks.csv",
+          "bytes": 2848318,
+          "compressedBytes": 944867
+        },
+        {
+          "name": "03_markerless_data/20/front/Lunges.csv",
+          "bytes": 5724472,
+          "compressedBytes": 1883036
+        },
+        {
+          "name": "03_markerless_data/20/front/Squat.csv",
+          "bytes": 3068359,
+          "compressedBytes": 1039563
+        },
+        {
+          "name": "03_markerless_data/20/front/Walk_2km.csv",
+          "bytes": 5593793,
+          "compressedBytes": 1816778
+        },
+        {
+          "name": "03_markerless_data/20/front/Walk_5km.csv",
+          "bytes": 5616504,
+          "compressedBytes": 1835618
+        },
+        {
+          "name": "03_markerless_data/20/front/Walk_8km.csv",
+          "bytes": 5601026,
+          "compressedBytes": 1839556
+        },
+        {
+          "name": "03_markerless_data/20/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/20/side/HighKnees.csv",
+          "bytes": 2868391,
+          "compressedBytes": 956336
+        },
+        {
+          "name": "03_markerless_data/20/side/JumpingJacks.csv",
+          "bytes": 2824229,
+          "compressedBytes": 941087
+        },
+        {
+          "name": "03_markerless_data/20/side/Lunges.csv",
+          "bytes": 4762039,
+          "compressedBytes": 1599332
+        },
+        {
+          "name": "03_markerless_data/20/side/Squat.csv",
+          "bytes": 5499220,
+          "compressedBytes": 1889100
+        },
+        {
+          "name": "03_markerless_data/20/side/Walk_2km.csv",
+          "bytes": 5592444,
+          "compressedBytes": 1852153
+        },
+        {
+          "name": "03_markerless_data/20/side/Walk_5km.csv",
+          "bytes": 5615901,
+          "compressedBytes": 1871671
+        },
+        {
+          "name": "03_markerless_data/20/side/Walk_8km.csv",
+          "bytes": 5597175,
+          "compressedBytes": 1866941
+        },
+        {
+          "name": "03_markerless_data/21/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/21/front/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/21/front/HighKnees.csv",
+          "bytes": 2851245,
+          "compressedBytes": 944039
+        },
+        {
+          "name": "03_markerless_data/21/front/JumpingJacks.csv",
+          "bytes": 2856452,
+          "compressedBytes": 951238
+        },
+        {
+          "name": "03_markerless_data/21/front/Lunges.csv",
+          "bytes": 5725868,
+          "compressedBytes": 1881852
+        },
+        {
+          "name": "03_markerless_data/21/front/Squat.csv",
+          "bytes": 5469886,
+          "compressedBytes": 1859969
+        },
+        {
+          "name": "03_markerless_data/21/front/Walk_2km.csv",
+          "bytes": 5627778,
+          "compressedBytes": 1857611
+        },
+        {
+          "name": "03_markerless_data/21/front/Walk_5km.csv",
+          "bytes": 5615402,
+          "compressedBytes": 1857962
+        },
+        {
+          "name": "03_markerless_data/21/front/Walk_8km.csv",
+          "bytes": 5070501,
+          "compressedBytes": 1851687
+        },
+        {
+          "name": "03_markerless_data/21/side/",
+          "bytes": 0,
+          "compressedBytes": 0
+        },
+        {
+          "name": "03_markerless_data/21/side/HighKnees.csv",
+          "bytes": 2326714,
+          "compressedBytes": 780817
+        },
+        {
+          "name": "03_markerless_data/21/side/JumpingJacks.csv",
+          "bytes": 2874226,
+          "compressedBytes": 959879
+        },
+        {
+          "name": "03_markerless_data/21/side/Lunges.csv",
+          "bytes": 4632717,
+          "compressedBytes": 1559270
+        },
+        {
+          "name": "03_markerless_data/21/side/Squat.csv",
+          "bytes": 5467160,
+          "compressedBytes": 1885859
+        },
+        {
+          "name": "03_markerless_data/21/side/Walk_2km.csv",
+          "bytes": 5596422,
+          "compressedBytes": 1857786
+        },
+        {
+          "name": "03_markerless_data/21/side/Walk_5km.csv",
+          "bytes": 5628546,
+          "compressedBytes": 1880010
+        },
+        {
+          "name": "03_markerless_data/21/side/Walk_8km.csv",
+          "bytes": 5639559,
+          "compressedBytes": 1893822
+        }
+      ]
+    }
+  ]
+}
