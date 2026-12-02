@@ -1,17 +1,19 @@
+import {mountUploadZones} from './vendor/upload-ui.js?v=fit-20261130';
 import {buildCoaching,captureTrial,restoreTrials} from './coaching.js?v=coach2-20261116';
-import {renderCoaching,renderFeatureAdvice,renderTrialForm} from './coaching-view.js?v=coach2-20261116';
+import {renderCoachingResearch,renderFeatureAdvice,renderNextRun,renderTrialForm} from './coaching-view.js?v=report-20261117';
 import {reviewShoeAngle} from './shoe-review.js?v=coach2-20261116';
 import {summarizeContacts} from './contact-summary.js?v=coach2-20261116';
-import {openNativeMedia} from './native-media.js?v=coach2-20261116';
+import {openNativeMedia,recordingStart} from './native-media.js?v=capture-20261130';
+import {parseGpx,matchActivity,elapsedSeconds,elapsedLabel} from './activity.js?v=fit-20261202';
 import {samplingPlan} from './timing.js?v=coach2-20261116';
 import {contactMeasurement} from './lab.js?v=coach2-20261116';
 import {RATING_LABELS,trackingRating,captureFindingFrame} from './visual-evidence.js?v=coach2-20261116';
-import {techniqueReport,compareTechnique} from './technique.js?v=coach2-20261116';
+import {techniqueReport,compareTechnique} from './technique.js?v=capture-20261130';
 import {screenedPoints,frameAtTime,adjacentFrameTime} from './tracking.js?v=coach2-20261116';
 import {analyzeFrames, recommendations, oxygenCost, SOURCES} from './metrics.js?v=coach2-20261116';
 import {validationBundle} from './validation.js?v=coach2-20261116';
 import {captureRunContext} from './context.js?v=coach2-20261116';
-const $=s=>document.querySelector(s), angles=['side','front','rear'];
+const $=s=>document.querySelector(s);
 const trialKey=angle=>`stride-trials-v1-${angle}`;
 function loadTrials(angle){try{return restoreTrials(JSON.parse(localStorage.getItem(trialKey(angle))||'[]'));}catch{return [];}}
 function saveTrials(t){try{localStorage.setItem(trialKey(t.angle),JSON.stringify(t.trials??[]));return true;}catch{return false;}}
@@ -19,25 +21,132 @@ function saveTrials(t){try{localStorage.setItem(trialKey(t.angle),JSON.stringify
 const clips=new Map();let busy=false,loadingClip=false,cancelled=false,model=null,connections=[],reports=[],active=null,stamp=0,analysisContext=null,sessionId=null;
 const video=$('#video'),canvas=$('#overlay'),ctx=canvas.getContext('2d');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let activity = null, activityName = '', importing = false;
+const renderUploads = mountUploadZones($('#uploads'), $('#extra-uploads'), importFiles);
 function uploads(){
- $('#uploads').innerHTML=angles.map((a,i)=>`<div class="upload ${clips.has(a)?'active':''}"><label><span class="angle-icon">${['↔','↓','↑'][i]}</span><strong>${a[0].toUpperCase()+a.slice(1)} view</strong><small>${esc(clips.get(a)?.file.name || (i===0?'Recommended':'Optional'))}</small><input aria-label="Upload ${a} view video" data-angle="${a}" type="file" accept="video/*" ${busy||loadingClip?'disabled':''}></label>${clips.has(a)?`<button class="remove" data-preview="${a}" ${busy||loadingClip?'disabled':''}>Preview</button> <button class="remove" data-remove="${a}" ${busy||loadingClip?'disabled':''}>Remove</button>`:''}</div>`).join('');
- $('#analyze').disabled=busy||loadingClip||!clips.size;
+ const disabled = busy || importing || loadingClip;
+ renderUploads({files:Object.fromEntries([...clips].map(([angle,clip]) => [angle,clip.file.name])), activityName, disabled});
+ $('#analyze').disabled = disabled || !clips.size;
+ for (const control of document.querySelectorAll('#clip-offset,.advanced .inputs input,.advanced .inputs select')) control.disabled = disabled;
 }
-function invalidate(){reports=[];analysisContext=null;sessionId=null;$('#paired-lab').checked=false;$('#validation-status').textContent='';$('#results').hidden=true;}
-$('#uploads').addEventListener('change',async e=>{
- const file=e.target.files?.[0],angle=e.target.dataset.angle;if(!file||busy||loadingClip)return;
- if(!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v)$/i.test(file.name)){status('Choose a video file such as MP4, MOV, or WebM.');return;}
- if(file.size>300*1024*1024){status('This prototype accepts clips up to 300 MB. Trim the clip to 5–20 seconds.');return;}
- if(clips.has(angle)){clips.get(angle).native?.close();URL.revokeObjectURL(clips.get(angle).url);}
- clips.set(angle,{file,url:URL.createObjectURL(file),frames:[]});invalidate();uploads();
- try{await preview(angle);status('Ready. Analysis tracks the full clip at your selected sampling rate. Longer clips and higher rates take more time.');}catch(err){status(err.message);}
-});
-$('#uploads').addEventListener('click',async e=>{
- if(busy||loadingClip)return;
+function resolveAlignment() {
+ const clip = clips.get('side');
+ if (!activity || !clip?.duration) return {};
+ const raw = $('#clip-offset').value.trim();
+ const offset = raw ? elapsedSeconds(raw) : null;
+ if (raw && offset === null) return {message:'Enter the clip start as minutes and seconds, for example 12:40.'};
+ const start = raw ? activity.start + offset * 1000 : clip.recordedAt;
+ if (!Number.isFinite(start)) return {message:'The video has no recording time.'};
+ const match = matchActivity(activity, start, clip.duration);
+ if (!match) return {message:'The full clip does not fit a continuous stretch of this activity.'};
+ return {match:{...match,format:activity.format,method:raw?'manual_elapsed_time':'video_metadata'}};
+}
+function showAlignment() {
+ const side = clips.get('side');
+ const {match,message} = resolveAlignment();
+ const status = $('#activity-status');
+ $('#alignment').hidden = !(activity && side?.duration);
+ let description = '';
+ if (activity && !side?.duration) description = 'Add the side video to match this activity.';
+ if (message) {
+  const first = new Date(activity.start).toLocaleTimeString();
+  description = `${message} Set the clip start below (activity starts at ${first} local time), or analyze with video only.`;
+  $('#alignment-details').open = true;
+ }
+ if (match) {
+  const values = [match.speedKmh === null ? null : `≈ ${elapsedLabel(Math.round(3600 / match.speedKmh))} min/km`, match.averageHeartRateBpm === null ? null : `${match.averageHeartRateBpm} bpm`].filter(Boolean);
+  description = `${match.method==='video_metadata'?'Video timestamp suggests':'Selected activity interval'} ${elapsedLabel(match.offsetSeconds)}–${elapsedLabel(match.offsetSeconds + match.durationSeconds)} elapsed. ${values.length ? values.join(' · ') : 'No usable speed or heart rate in this interval.'}`;
+ }
+ status.textContent = description;
+ status.hidden = !status.textContent;
+}
+function resetAlignment() {
+ $('#clip-offset').value = '';
+ $('#alignment-details').open = false;
+}
+
+async function readActivity(file) {
+ if (file.size > 32 * 1024 * 1024) throw new Error('Choose a FIT or GPX activity smaller than 32 MB.');
+ if (/\.fit$/i.test(file.name)) {
+  const {parseFit} = await import('./vendor/fit-activity.js?v=fit-20261130');
+  return parseFit(await file.arrayBuffer());
+ }
+ return parseGpx(await file.text());
+}
+
+async function importFiles(files, angle) {
+ if (busy || loadingClip || importing || !files.length) return;
+ const activityFiles = files.filter(file => /\.(fit|gpx)$/i.test(file.name));
+ const videos = files.filter(file => !activityFiles.includes(file) &&
+  (file.type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/i.test(file.name)));
+ if (files.length !== activityFiles.length + videos.length ||
+     activityFiles.length > 1 || videos.length > 1 || (angle !== 'side' && activityFiles.length)) {
+  status(angle === 'side' ? 'Choose one side video, one FIT or GPX activity, or one of each.' : 'Choose one video for this view. Add watch files with the side video.');
+  return;
+ }
+ importing = true; uploads();
+ status('Reading your files…');
+ const errors = [];
+ try {
+  if (videos.length) {
+   try { await addVideo(videos[0], angle); } catch (error) { errors.push(error.message); }
+  }
+  if (activityFiles.length) {
+   try {
+    activity = await readActivity(activityFiles[0]);
+    activityName = activityFiles[0].name;
+    resetAlignment(); invalidate();
+   } catch (error) { errors.push(error.message + (activity ? ' The previous activity is still selected.' : '')); }
+  }
+ } finally {
+  importing = false; showAlignment(); uploads();
+  status(errors.length ? errors.join(' ') : clips.size ? 'Ready to analyze.' : 'Activity loaded. Add a side video.');
+ }
+}
+// Stop a missed file drop from navigating away and losing the current session.
+for (const name of ['dragover','drop']) {
+ window.addEventListener(name, event => {
+  if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+ });
+}
+$('#clip-offset').addEventListener('input',() => { invalidate(); showAlignment(); });
+function invalidate(){reports=[];analysisContext=null;sessionId=null;$('#paired-lab').checked=false;$('#validation-status').textContent='';$('#results').hidden=true;$('#view-report').hidden=true;$('#reports').replaceChildren();}
+async function addVideo(file, angle) {
+ if (file.size > 300 * 1024 * 1024) throw new Error('Choose a video smaller than 300 MB.');
+ const previous = clips.get(angle), previousView = active;
+ const clip = {file,url:URL.createObjectURL(file),frames:[]};
+ clips.set(angle, clip);
+ try {
+  await preview(angle);
+  if (!Number.isFinite(video.duration) || video.duration < 5) throw new Error('Choose a clip at least 5 seconds long.');
+  clip.duration = video.duration;
+ } catch (error) {
+  URL.revokeObjectURL(clip.url);
+  if (previous) clips.set(angle, previous);
+  else clips.delete(angle);
+  if (clips.has(previousView)) await preview(previousView);
+  else clearPreview();
+  throw error;
+ }
+ if (previous) { previous.native?.close(); URL.revokeObjectURL(previous.url); }
+ if (angle === 'side') { resetAlignment(); clip.recordedAt = await recordingStart(file); }
+ invalidate();
+}
+function clearPreview() {
+ active=null; video.pause(); video.removeAttribute('src'); video.load();
+ video.hidden=true; canvas.hidden=true; $('#placeholder').hidden=false;
+ $('#viewer-label').textContent='AWAITING VIDEO';
+}
+$('.capture').addEventListener('click',async e=>{
+ if(busy||loadingClip||importing)return;
  if(e.target.dataset.preview){try{await preview(e.target.dataset.preview);}catch(err){status(err.message);}}
  const a=e.target.dataset.remove;if(!a)return;
- clips.get(a).native?.close();URL.revokeObjectURL(clips.get(a).url);clips.delete(a);invalidate();uploads();
- if(active===a){active=null;video.pause();video.removeAttribute('src');video.load();video.hidden=true;canvas.hidden=true;$('#placeholder').hidden=false;$('#viewer-label').textContent='AWAITING VIDEO';}
+ if(a==='activity'){
+  activity=null; activityName=''; resetAlignment(); invalidate(); showAlignment(); uploads();
+  status(clips.size ? 'Ready to analyze.' : 'Add a side video to get started.'); return;
+ }
+ clips.get(a).native?.close();URL.revokeObjectURL(clips.get(a).url);clips.delete(a);invalidate();showAlignment();uploads();
+ if(active===a)clearPreview();
  status(clips.size?'Ready to analyze.':'Add at least one video to get started.');
 });
 function status(text){$('#status').textContent=text;}
@@ -66,8 +175,9 @@ async function loadModel(){
 }
 async function seek(t){if(Math.abs(video.currentTime-t)<.001 && video.readyState>=2)return;await mediaEvent(video,'seeked',()=>video.currentTime=t);}
 $('#analyze').addEventListener('click',async()=>{
- if(busy||loadingClip||!clips.size)return;
+ if(busy||loadingClip||importing||!clips.size)return;
  let context;try{context=captureRunContext({speed:$('#speed').value,heartRate:$('#heart-rate').value,surface:$('#surface').value,samplingHz:$('#sampling-rate').value,sourceFps:$('#source-fps').value,allowUnknownSource:true});}catch(err){status(err.message);return;}
+ const {match:sideMatch} = resolveAlignment();
  busy=true;cancelled=false;invalidate();uploads();$('#cancel').hidden=false;$('#progress').hidden=false;$('#progress').value=0;video.controls=false;
  try{
   analysisContext=Object.freeze({...context,timing:Object.freeze({requestedHz:context.timing.requestedHz,samplingHz:null,sourceFps:null,sourceFpsProvenance:'per_clip_encoded_timestamps'})});sessionId=crypto.randomUUID();
@@ -92,7 +202,17 @@ $('#analyze').addEventListener('click',async()=>{
     if(frames.length%10===0){status(`Tracking ${angle} view · ${Math.round(t/duration*100)}% · decoded frames`);await new Promise(r=>setTimeout(r,0));}
    }
    if(cancelled)break;
-   const report=analyzeFrames(frames,angle,video.videoWidth,video.videoHeight);report.technique=techniqueReport(frames,angle,clip.width,clip.height,{...analysisContext,timing:clip.timing});report.technique.trials=loadTrials(angle);clip.evidence={};
+   const report=analyzeFrames(frames,angle,video.videoWidth,video.videoHeight);
+   const match = angle==='side' ? sideMatch : null;
+   const clipContext = {...analysisContext, timing:clip.timing,
+    surface:match && activity.treadmill && analysisContext.surface==='Other / unknown' ? 'Treadmill' : analysisContext.surface,
+    speedKmh:analysisContext.speedKmh ?? match?.speedKmh,
+    averageHeartRateBpm:analysisContext.averageHeartRateBpm ?? match?.averageHeartRateBpm};
+   report.technique=techniqueReport(frames,angle,clip.width,clip.height,clipContext);
+   if (match) report.activityMatch = {...match,
+    speedSource:analysisContext.speedKmh !== null ? 'manual' : match.speedKmh !== null ? match.format : null,
+    heartRateSource:analysisContext.averageHeartRateBpm !== null ? 'manual' : match.averageHeartRateBpm !== null ? match.format : null};
+   report.technique.trials=loadTrials(angle);clip.evidence={};
    for(const finding of report.technique.findings){
     if(cancelled)break;
     status('Preparing annotated evidence frames…');
@@ -104,7 +224,11 @@ $('#analyze').addEventListener('click',async()=>{
    report.fileName=clip.file.name;report.advice=recommendations(report);reports.push(report);index++;
   }
   if(cancelled){reports=[];for(const clip of clips.values())clip.frames=[];ctx.clearRect(0,0,canvas.width,canvas.height);status('Analysis cancelled. You can try again.');}
-  else{renderReports();$('#progress').value=100;status('Analysis complete. Review the overlay and quality notes before interpreting measurements.');await seek(0);draw();}
+  else{
+   await seek(0);draw();renderReports();$('#progress').value=100;
+   status('Analysis complete.');$('#view-report').hidden=false;
+   if(document.activeElement===document.body||document.activeElement===$('#analyze'))$('#report-title').focus();
+  }
  }catch(err){reports=[];for(const clip of clips.values())clip.frames=[];ctx.clearRect(0,0,canvas.width,canvas.height);status(`Analysis stopped: ${err.message}. If model loading failed, check your connection and retry.`);}
  finally{busy=false;uploads();$('#cancel').hidden=true;$('#progress').hidden=true;video.controls=true;}
 });
@@ -128,8 +252,29 @@ if(video.requestVideoFrameCallback){
 }
 function renderReports(){
  $('#results').hidden=false;
- $('#recorded-context').textContent=`Context captured at analysis: ${analysisContext.speedKmh??'unknown'} km/h · ${analysisContext.surface} · ${analysisContext.averageHeartRateBpm??'unknown'} bpm. If incorrect, rerun analysis before pairing a lab label.`;
- $('#reports').innerHTML=reports.map(r=>renderTechnique(r)).join('');
+ $('#recorded-context').textContent=`Manual context shared by the clips: ${analysisContext.speedKmh??'unknown'} km/h · ${analysisContext.surface} · ${analysisContext.averageHeartRateBpm??'unknown'} bpm. Pairing a lab label requires a manually entered trial speed.`;
+ const container=$('#reports');
+ const open=new Set([...container.querySelectorAll('details[open][data-disclosure]')].map(detail=>detail.dataset.disclosure));
+ const primary=primaryReport();
+ for(const {technique:t} of reports){
+  t.coaching=buildCoaching(t);
+  t.priority=t.coaching.priority;
+  t.contactSummary=summarizeContacts(t.contacts??[]);
+ }
+ const evidence=clips.get(primary.angle)?.evidence??{};
+ const featured=primary.technique.findings.find(f=>f.id!=='cadence'&&evidence[f.id])
+  ?? primary.technique.findings.find(f=>evidence[f.id]);
+ const ordered=[primary,...reports.filter(r=>r!==primary)];
+ container.innerHTML=`<div class="report-overview"><div id="next-run" aria-live="polite">${renderNextRun(primary.technique)}</div>
+  ${primary.activityMatch?`<p class="muted">Side video · ${primary.activityMatch.format.toUpperCase()} interval ${elapsedLabel(primary.activityMatch.offsetSeconds)}–${elapsedLabel(primary.activityMatch.offsetSeconds+primary.activityMatch.durationSeconds)} elapsed${primary.technique.context.speedKmh?` · ${elapsedLabel(Math.round(3600 / primary.technique.context.speedKmh))} min/km (${primary.activityMatch.speedSource})`:''}${primary.technique.context.averageHeartRateBpm?` · ${primary.technique.context.averageHeartRateBpm} bpm (${primary.activityMatch.heartRateSource})`:''}</p>`:''}
+  ${featured?renderFinding(primary,featured,true):''}</div>
+  ${ordered.map(r=>renderTechnique(r,r===primary?featured?.id:null)).join('')}
+  <details class="report-disclosure" data-disclosure="methods"><summary>How to read these results</summary><div class="report-detail">
+  <p>These estimates come from a single camera view. Check that the highlighted points follow your body before using a measurement.</p>
+  <p>For foot strike, film from the side with the shoe and ground visible. Use clear, normal-speed video and keep your speed, shoes, surface and camera position consistent across comparisons.</p>
+  <a href="running-lab-spec.md" target="_blank">Methods and validation ↗</a>
+  ${renderCoachingResearch()}</div></details>`;
+ for(const detail of container.querySelectorAll('details[data-disclosure]'))detail.open=open.has(detail.dataset.disclosure);
 }
 function lab(){const cost=oxygenCost(Number($('#vo2').value),Number($('#speed').value));$('#lab-result').textContent=cost?`${cost.toFixed(1)} mL O₂/kg/km — calculated oxygen cost`:'Enter valid oxygen uptake (1–100) and speed (3–30 km/h).';}
 $('#vo2').addEventListener('input',lab);$('#speed').addEventListener('input',lab);
@@ -149,31 +294,88 @@ $('#export-pose').addEventListener('click',()=>{
 $('#vo2').addEventListener('input',()=>{$('#paired-lab').checked=false;});
 window.addEventListener('beforeunload',()=>{for(const c of clips.values()){c.native?.close();URL.revokeObjectURL(c.url);}model?.close();});uploads();
 
-function renderTechnique(r){
- const t=r.technique;if(!t)return '';
- const pct=x=>`${Math.round(x*100)}%`;
- const evidence=clips.get(r.angle)?.evidence??{};
- let baseline=null;try{baseline=JSON.parse(localStorage.getItem(`stride-baseline-${r.angle}`)||'null');}catch{}
- const comparison=compareTechnique(t,baseline);t.coaching=buildCoaching(t);t.priority=t.coaching.priority;t.contactSummary=summarizeContacts(t.contacts??[]);
+function primaryReport(){
+ return reports.find(r=>r.angle==='side')??reports[0];
+}
+const pct=x=>`${Math.round(x*100)}%`;
+function viewLabel(angle){return `${angle[0].toUpperCase()}${angle.slice(1)} view`;}
+
+function frameCaption(f){
+ if(f.id==='torso')return `The lines connect your shoulders and hips. Across this clip, your upper body tilted about ${f.value}° from upright.`;
+ if(f.id==='pelvis')return 'The line joins your hips. A tilted camera can make one hip look higher than the other.';
+ if(f.id.startsWith('knee-'))return 'Follow the line from hip to ankle. This frame shows the knee bent as your leg moves through the stride.';
+ if(f.id.startsWith('recovery-'))return 'Look at the highlighted leg as the foot lifts behind you between steps.';
+ return 'The lines follow your legs. Play from this point to watch the steps used to estimate your cadence.';
+}
+
+function renderFinding(r,f,featured=false){
+ const frame=clips.get(r.angle)?.evidence?.[f.id];
+ const time=frame?.time??f.time;
+ const card=r.technique.coaching.cards.find(c=>c.findingId===f.id);
+ const title={torso:'How upright you run',pelvis:'How level your hips look',cadence:'Your step rhythm'}[f.id]??f.title;
+ const heading=featured?'h3':'h4';
+ return `<section class="finding ${featured?'featured-finding':''}">
+  <${heading}>${esc(title)}</${heading}>
+  ${frame?`<figure class="evidence-frame"><img src="${frame.url}" alt="${esc(title)} from the ${esc(viewLabel(r.angle).toLowerCase())} at ${time.toFixed(2)} seconds">
+   <figcaption>${esc(frameCaption(f))}</figcaption></figure>`:'<p>No annotated frame available. You can review the video at this moment.</p>'}
+  <div class="evidence-actions">
+   <button class="secondary" data-moment="${time}" data-view="${r.angle}">Go to ${time.toFixed(2)}s</button>
+   ${frame?`<button class="secondary" data-toggle-frame="${f.id}" data-view="${r.angle}">Show full frame</button>`:''}
+  </div>
+  <details class="observation-notes" data-disclosure="${r.angle}-${f.id}-notes"><summary>Measurement and review</summary>
+   <p><strong>${f.value} ${esc(f.unit)}</strong> · ${pct(f.coverage)} usable frames (${esc(trackingRating(f.coverage).label.toLowerCase())} tracking)</p>
+   <p>${esc(f.explanation)}</p><p>${esc(f.meaning)}</p><p>${esc(f.action)}</p>
+   <p>Blue lines show the area to look at. Amber lines mark points the app tracked less reliably.</p>
+   ${renderFeatureAdvice(card)}
+   <a href="${f.source}" target="_blank" rel="noreferrer">Research and limits ↗</a>
+   ${f.review?`<div class="review-note"><h4>Reviewer’s notes</h4><p><strong>${esc(f.review.rating)}</strong></p>${f.review.note?`<p>${esc(f.review.note)}</p>`:''}</div>`:''}
+   <details class="manual-review" data-disclosure="${r.angle}-${f.id}-review"><summary>Add a technique review</summary>
+    <label>Technique rating<select data-review-rating="${f.id}" aria-label="Technique rating for ${esc(f.title)}"><option value="">Not rated</option>${RATING_LABELS.map(label=>`<option ${f.review?.rating===label?'selected':''}>${label}</option>`).join('')}</select></label>
+    <label>What to fix and why<textarea maxlength="1500" data-review-note="${f.id}" aria-label="Review note for ${esc(f.title)}">${esc(f.review?.note??'')}</textarea></label>
+    <button class="secondary" data-apply-review="${f.id}" data-view="${r.angle}">Apply review</button>
+   </details>
+  </details>
+ </section>`;
+}
+
+function renderTechnique(r,featuredId){
+ const t=r.technique;
+ const label=viewLabel(r.angle);
  const pace=t.context.speedKmh?`${t.context.speedKmh} km/h`:'Speed not recorded';
- return `<article class="panel technique-report"><div class="section-top"><div><p class="eyebrow">${esc(r.angle.toUpperCase())} VIEW · PERSONAL BASELINE</p><h2>Your running action plan</h2></div><span class="pill">${t.findings.length} supported observations</span></div><p class="muted">${esc(pace)} · ${esc(t.context.surface)} · ${t.duration.toFixed(1)} seconds · ${t.context.averageHeartRateBpm?`${t.context.averageHeartRateBpm} bpm`:'Heart rate not recorded'}</p>
- ${renderCoaching(t.coaching)}
- <details class="measurement-methods"><summary>Measurement methods and lab requirements</summary><p>Cadence, torso position, leg recovery and reviewed contact geometry are separate estimates. The report names the phase and body region used for each one.</p><p>For precise foot strike, record a clear side view at 120–240 fps with the shoe and ground visible. Select 60 or 120 samples/s for normal-speed files. Encoded frame rate is read from each clip; sampling and presentation timestamps are retained with the report. Keep the speed, shoes, surface and camera position consistent across comparisons.</p><a href="running-lab-spec.md" target="_blank">Read the full methods, research and validation specification ↗</a></details><details class="tracking-breakdown"><summary>What this video can support</summary><div class="coverage-grid"><span>Torso <b>${pct(t.coverage.torso)}</b></span><span>Left leg <b>${pct(t.coverage.leftLeg)}</b></span><span>Right leg <b>${pct(t.coverage.rightLeg)}</b></span></div><p class="fine">Share of frames passing regional tracking checks, not a probability of correctness. An obscured leg does not invalidate a clearly tracked torso or the other leg.</p></details>
- ${r.angle==='side'?renderPhaseEstimates(r)+renderContacts(r):''}
- <div class="finding-grid">${t.findings.map((f,i)=>`<section class="finding"><p class="eyebrow">OBSERVATION ${i+1}</p><h3>${esc(f.title)}</h3>
- ${evidence[f.id]?`<figure class="evidence-frame"><img src="${evidence[f.id].url}" alt="${esc(f.title)}: highlighted body landmarks at ${evidence[f.id].time.toFixed(2)} seconds"><figcaption>Zoomed to runner. ${esc(f.title)} · ${evidence[f.id].time.toFixed(2)}s. Blue highlights the review area; amber means uncertain tracking.</figcaption><button class="remove" data-toggle-frame="${f.id}" data-view="${r.angle}">Show full frame</button></figure>`:'<p class="fine">Evidence image unavailable. Use the video evidence button below.</p>'}
- <div class="rating-box"><span>${f.review?'Technique rating':'Coaching decision'}</span><strong>${esc(f.review?.rating??t.coaching.cards.find(c=>c.findingId===f.id)?.status??'Review this observation')}</strong><small>${f.review?'Manually entered review — not an AI judgment':'See the measurable target and economy outlook below.'}</small>${f.review?`<div class="rating-scale">${RATING_LABELS.map((label,level)=>`<span class="rating-level level-${level} ${f.review?.rating===label?'selected':''}">${label}</span>`).join('')}</div>`:''}</div>
- <p class="fine">Tracking quality: <b>${trackingRating(f.coverage).label}</b> (${pct(f.coverage)} frames). This rates evidence coverage, not running technique.</p>
- <details class="manual-review"><summary>Add a technique review</summary><label>Technique rating<select data-review-rating="${f.id}" data-view="${r.angle}" aria-label="Technique rating for ${esc(f.title)}"><option value="">Not rated</option>${RATING_LABELS.map(label=>`<option ${f.review?.rating===label?'selected':''}>${label}</option>`).join('')}</select></label><label>What to fix and why<textarea maxlength="1500" data-review-note="${f.id}" data-view="${r.angle}" aria-label="Review note for ${esc(f.title)}">${esc(f.review?.note??'')}</textarea></label><button class="secondary" data-apply-review="${f.id}" data-view="${r.angle}">Apply review</button><p class="fine">Use this for your own or a coach’s review. Ratings are manual and do not validate the measurement.</p></details>
- ${f.review?.note?`<div class="review-note"><h4>Reviewer’s description / next step</h4><p>${esc(f.review.note)}</p></div>`:''}
- <div class="finding-value">${f.value}<small>${esc(f.unit)}</small></div>${renderFeatureAdvice(t.coaching.cards.find(c=>c.findingId===f.id))}<p>${esc(f.explanation)}</p><h4>What it means for you</h4><p>${esc(f.meaning)}</p><h4>Your next check</h4><p>${esc(f.action)}</p><button class="secondary" data-moment="${f.time}" data-view="${r.angle}">See evidence at ${f.time.toFixed(1)}s ↗</button><p class="fine">${pct(f.coverage)} relevant frames · experimental 2D observation</p><a class="fine" href="${f.source}" target="_blank" rel="noreferrer">Research and limits ↗</a></section>`).join('')}</div>
- ${!t.cadence?'<div class="advice"><h3>Cadence needs another check</h3><p>No sufficiently consistent stride signal passed the checks. Use a watch reading or manually count visible contacts; the report will not invent a step rate.</p></div>':''}
- ${renderTrialForm(t)}
- <section class="comparison"><h3>Compare with your saved baseline</h3><p>${esc(comparison.reason)}</p>${comparison.compatible?`<ul>${comparison.changes.map(c=>`<li>${esc(c.title)}: <b>${c.delta>0?'+':''}${c.delta} ${esc(c.unit)}</b></li>`).join('')}</ul>`:''}<button class="secondary" data-refresh-comparison="${r.angle}">Update comparison</button> <button class="secondary" data-baseline="${r.angle}">Save this as my baseline</button> <button class="remove" data-clear-baseline="${r.angle}">Clear saved baseline</button><p class="fine">Only this report’s numbers and context are saved in this browser. No video or skeleton coordinates. Saving replaces the previous baseline for this view.</p><p class="baseline-status" role="status"></p></section>
- <details class="report-limits"><summary>What this report cannot tell you</summary>${t.limitations.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}<p class="fine">A visual difference is not proof of faster or more economical running. Pain or injury rehabilitation needs an individual clinical assessment.</p></details></article>`;
+ const findings=t.findings.filter(f=>f.id!==featuredId);
+ let baseline=null;try{baseline=JSON.parse(localStorage.getItem(`stride-baseline-${r.angle}`)||'null');}catch{}
+ const comparison=compareTechnique(t,baseline);
+ return `<article class="technique-report" data-report-view="${r.angle}" aria-label="${label} details">
+  ${r.angle==='side'?`<details class="report-disclosure" data-disclosure="side-trial">
+   <summary>${t.cadence&&Number.isFinite(t.context.speedKmh)?'Log a cadence comparison':'Record how the run felt'}</summary>
+   <div class="report-detail">${renderTrialForm(t)}</div>
+  </details>`:''}
+  <details class="report-disclosure" data-disclosure="${r.angle}-video"><summary>${featuredId?'More video observations':'Video observations'} · ${label}</summary>
+   <div class="report-detail">
+    <p class="muted">${esc(pace)} · ${esc(t.context.surface)} · ${t.duration.toFixed(1)} seconds${t.context.averageHeartRateBpm?` · ${t.context.averageHeartRateBpm} bpm`:''}</p>
+    ${findings.length?`<div class="finding-grid">${findings.map(f=>renderFinding(r,f)).join('')}</div>`:featuredId?'':'<p>No movement estimate passed the tracking checks for this clip.</p>'}
+    ${r.angle!=='side'?renderTrialForm(t):''}
+    ${r.angle==='side'?`<details class="observation-notes" data-disclosure="side-contacts"><summary>Review where your foot lands</summary>${renderContacts(r)}
+     ${t.coaching.cards.filter(c=>c.id==='landing'||c.id==='strike').map(c=>`<details class="observation-notes" data-disclosure="side-${c.id}"><summary>${esc(c.title)}</summary><p>${esc(c.current)}</p>${renderFeatureAdvice(c)}</details>`).join('')}
+    </details>${renderPhaseEstimates(r)}`:''}
+    <details class="observation-notes" data-disclosure="${r.angle}-quality"><summary>Tracking quality and limits</summary>
+     <div class="coverage-grid"><span>Torso <b>${pct(t.coverage.torso)}</b></span><span>Left leg <b>${pct(t.coverage.leftLeg)}</b></span><span>Right leg <b>${pct(t.coverage.rightLeg)}</b></span></div>
+     <p>These percentages show how much of the clip the app could track for each area.</p>
+     ${t.limitations.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}
+    </details>
+   </div>
+  </details>
+  <details class="report-disclosure comparison" data-disclosure="${r.angle}-baseline"><summary>Compare with a saved baseline${reports.length>1?` · ${label}`:''}</summary>
+   <div class="report-detail"><p>${esc(comparison.reason)}</p>
+    ${comparison.compatible?`<ul>${comparison.changes.map(c=>`<li>${esc(c.title)}: <b>${c.delta>0?'+':''}${c.delta} ${esc(c.unit)}</b></li>`).join('')}</ul>`:''}
+    <div class="evidence-actions"><button class="secondary" data-baseline="${r.angle}">Save this as my baseline</button>${baseline?`<button class="secondary" data-refresh-comparison="${r.angle}">Update comparison</button><button class="remove" data-clear-baseline="${r.angle}">Clear saved baseline</button>`:''}</div>
+    <p class="fine">Saving replaces the previous baseline for this view on this device.</p><p class="baseline-status" role="status"></p>
+   </div>
+  </details>
+ </article>`;
 }
 $('#reports').addEventListener('click',async e=>{
- const toggle=e.target.closest('[data-toggle-frame]');if(toggle){const evidence=clips.get(toggle.dataset.view)?.evidence[toggle.dataset.toggleFrame];if(!evidence)return;const full=toggle.dataset.full!=='true';toggle.closest('figure').querySelector('img').src=full?evidence.fullUrl:evidence.url;toggle.dataset.full=String(full);toggle.textContent=full?'Show runner close-up':'Show full frame';return;}
+ const toggle=e.target.closest('[data-toggle-frame]');if(toggle){const evidence=clips.get(toggle.dataset.view)?.evidence[toggle.dataset.toggleFrame];if(!evidence)return;const full=toggle.dataset.full!=='true';toggle.closest('.finding').querySelector('img').src=full?evidence.fullUrl:evidence.url;toggle.dataset.full=String(full);toggle.textContent=full?'Show runner close-up':'Show full frame';return;}
  const step=e.target.closest('[data-step-contact]');if(step){if(active!==step.dataset.view){await preview(step.dataset.view);}video.pause();await seek(Math.max(0,Math.min(video.duration-.001,adjacentFrameTime(clips.get(step.dataset.view)?.frames,video.currentTime,Number(step.dataset.stepContact))??video.currentTime)));draw();return;}
  const contact=e.target.closest('[data-confirm-contact]');
  if(contact){video.pause();const angle=contact.dataset.confirmContact,clip=clips.get(angle),report=reports.find(r=>r.angle===angle);if(active!==angle){status('Preview this view before confirming a contact.');return;}const panel=contact.closest('.contact-lab'),side=panel.querySelector('[data-contact-side]').value,footStrike=panel.querySelector('[data-foot-strike]').value;
@@ -192,7 +394,7 @@ $('#reports').addEventListener('click',async e=>{
  if(moment&&!busy&&!loadingClip){try{if(active!==moment.dataset.view)await preview(moment.dataset.view);video.pause();await seek(Number(moment.dataset.moment));draw();video.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){status(err.message);}return;}
  const save=e.target.closest('[data-baseline]'),clear=e.target.closest('[data-clear-baseline]');if(!save&&!clear)return;
  const angle=save?.dataset.baseline??clear.dataset.clearBaseline;
- try{if(save){const report=reports.find(r=>r.angle===angle)?.technique;if(!report)return;localStorage.setItem(`stride-baseline-${angle}`,JSON.stringify(report));}else localStorage.removeItem(`stride-baseline-${angle}`);renderReports();const panel=[...$('#reports').children].find(p=>p.querySelector('[data-baseline]')?.dataset.baseline===angle);if(panel)panel.querySelector('.baseline-status').textContent=save?'Baseline saved on this device.':'Saved baseline cleared.';}catch{e.target.closest('.comparison').querySelector('.baseline-status').textContent='Browser storage is unavailable. Export your report to keep a copy.';}
+ try{if(save){const report=reports.find(r=>r.angle===angle)?.technique;if(!report)return;localStorage.setItem(`stride-baseline-${angle}`,JSON.stringify(report));}else localStorage.removeItem(`stride-baseline-${angle}`);renderReports();const panel=$(`[data-report-view=${angle}]`);if(panel)panel.querySelector('.baseline-status').textContent=save?'Baseline saved on this device.':'Saved baseline cleared.';}catch{e.target.closest('.comparison').querySelector('.baseline-status').textContent='Browser storage is unavailable. Export your report to keep a copy.';}
 });
 $('#reports').addEventListener('submit',e=>{
  const form=e.target.closest('[data-trial-form]');if(!form)return;e.preventDefault();const t=reports.find(r=>r.angle===form.dataset.trialForm)?.technique;if(!t)return;
@@ -202,7 +404,13 @@ $('#reports').addEventListener('input',e=>{
  const angle=e.target.dataset.effort??e.target.dataset.comfort;if(!angle)return;
  const t=reports.find(r=>r.angle===angle)?.technique;if(!t)return;
  t.selfReport??={effort:null,comfort:'Not recorded'};
- if(e.target.dataset.effort!==undefined){const n=Number(e.target.value);t.selfReport.effort=e.target.value!==''&&Number.isInteger(n)&&n>=0&&n<=10?n:null;}else t.selfReport.comfort=e.target.value;
+ if(e.target.dataset.effort!==undefined){const n=Number(e.target.value);t.selfReport.effort=e.target.value!==''&&Number.isInteger(n)&&n>=0&&n<=10?n:null;}else{
+  t.selfReport.comfort=e.target.value;
+  if(t===primaryReport().technique){
+   t.coaching=buildCoaching(t);t.priority=t.coaching.priority;
+   $('#next-run').innerHTML=renderNextRun(t);
+  }
+ }
 });
 $('#print-report').addEventListener('click',()=>window.print());
 
@@ -216,5 +424,5 @@ function renderContacts(r){
 
 function renderPhaseEstimates(r){
  const events=r.technique.phaseEstimates??[];
- return `<details class="panel experimental-phases"><summary>Preview automatic phase estimates · experimental</summary><p>These estimates use knee-extension minima and foot position to suggest initial contact and toe-off. They have not been validated for this app. The event may be early or late; inspect the original video before using the value.</p>${events.length?`<div class="phase-table"><table><thead><tr><th>Side / phase</th><th>Time</th><th>Knee bend</th><th>Ankle–hip position</th><th>Review</th></tr></thead><tbody>${events.slice(0,12).map(e=>`<tr><td>${esc(e.side)} · ${e.kind==='initial_contact'?'contact estimate':'toe-off estimate'}</td><td>${e.time.toFixed(2)}s</td><td>${e.kneeFlexionDeg}°</td><td>${e.ankleAheadPctLeg===null?'Unknown':`${e.ankleAheadPctLeg}% leg length`}</td><td><button class="secondary" data-moment="${e.time}" data-view="${r.angle}">Inspect frame</button></td></tr>`).join('')}</tbody></table></div>`:'<p>No complete candidate contact/toe-off pair passed this method’s checks. Use the reviewed-contact tool below.</p>'}<p class="fine">Positive ankle–hip distance means ahead of the hip; negative means behind. These values refer to an estimated phase, not confirmed ground contact. They are excluded from reviewed-contact summaries and technique grades. No foot-strike class, ground-contact time or energy benefit is inferred.</p><a class="fine" href="https://dspace.vut.cz/server/api/core/bitstreams/a0b4c946-9a0c-443e-a8d5-21453ef67f37/content" target="_blank" rel="noreferrer">Method inspiration: 2026 running-analysis thesis, chapters 4–6</a><p class="fine">This is our own simplified implementation, not a reproduction of that study or its validation. Its reported accuracy does not apply here.</p></details>`;
+ return `<details class="panel experimental-phases" data-disclosure="side-phases"><summary>Preview automatic phase estimates · experimental</summary><p>These estimates use knee-extension minima and foot position to suggest initial contact and toe-off. They have not been validated for this app. The event may be early or late; inspect the original video before using the value.</p>${events.length?`<div class="phase-table"><table><thead><tr><th>Side / phase</th><th>Time</th><th>Knee bend</th><th>Ankle–hip position</th><th>Review</th></tr></thead><tbody>${events.slice(0,12).map(e=>`<tr><td>${esc(e.side)} · ${e.kind==='initial_contact'?'contact estimate':'toe-off estimate'}</td><td>${e.time.toFixed(2)}s</td><td>${e.kneeFlexionDeg}°</td><td>${e.ankleAheadPctLeg===null?'Unknown':`${e.ankleAheadPctLeg}% leg length`}</td><td><button class="secondary" data-moment="${e.time}" data-view="${r.angle}">Inspect frame</button></td></tr>`).join('')}</tbody></table></div>`:'<p>No complete candidate contact/toe-off pair passed this method’s checks. Use the reviewed-contact tool below.</p>'}<p class="fine">Positive ankle–hip distance means ahead of the hip; negative means behind. These values refer to an estimated phase, not confirmed ground contact. They are excluded from reviewed-contact summaries and technique grades. No foot-strike class, ground-contact time or energy benefit is inferred.</p><a class="fine" href="https://dspace.vut.cz/server/api/core/bitstreams/a0b4c946-9a0c-443e-a8d5-21453ef67f37/content" target="_blank" rel="noreferrer">Method inspiration: 2026 running-analysis thesis, chapters 4–6</a><p class="fine">This is our own simplified implementation, not a reproduction of that study or its validation. Its reported accuracy does not apply here.</p></details>`;
 }

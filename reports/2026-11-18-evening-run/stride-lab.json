@@ -1,0 +1,210 @@
+{
+  "app": "Stride Lab research prototype",
+  "generatedAt": "2026-12-02T11:18:07.105Z",
+  "evidenceReviewed": "2026-11-16",
+  "context": {
+    "timing": {
+      "requestedHz": 30,
+      "samplingHz": null,
+      "sourceFps": null,
+      "sourceFpsProvenance": "per_clip_encoded_timestamps"
+    },
+    "speedKmh": null,
+    "averageHeartRateBpm": null,
+    "surface": "Other / unknown"
+  },
+  "standaloneLabCalculator": {
+    "pairedWithVideo": false,
+    "steadyStateVo2MlKgMin": null,
+    "speedKmh": null,
+    "oxygenCostMlKgKm": null
+  },
+  "limitations": [
+    "No validated video-to-metabolic-cost model",
+    "Independent views; no synchronized 3D reconstruction",
+    "Experimental, unvalidated 2D metrics; not diagnosis"
+  ],
+  "sources": {
+    "economy": "https://pubmed.ncbi.nlm.nih.gov/38446400/",
+    "cadence": "https://link.springer.com/article/10.1186/s40798-026-01120-y",
+    "validation": "https://pubmed.ncbi.nlm.nih.gov/41418503/"
+  },
+  "reports": [
+    {
+      "angle": "side",
+      "coverage": 0,
+      "sampledFrames": 1960,
+      "usableFrames": 0,
+      "duration": 65.34,
+      "cadence": null,
+      "trunk": null,
+      "pelvis": null,
+      "usable": false,
+      "technique": {
+        "version": 1,
+        "angle": "side",
+        "context": {
+          "speedKmh": 9.5,
+          "surface": "Treadmill",
+          "timing": {
+            "requestedHz": 30,
+            "samplingHz": 29.993150684931507,
+            "sourceFps": 29.993150684931507,
+            "sourceFpsProvenance": "encoded_packet_timestamps",
+            "sampleSpacingMs": 33.34094542132907,
+            "decoder": "Mediabunny 1.66.0 / WebCodecs",
+            "captureSpeedVerified": false
+          },
+          "averageHeartRateBpm": 163
+        },
+        "duration": 65.34,
+        "coverage": {
+          "torso": 0.9989795918367347,
+          "leftLeg": 0.0066326530612244895,
+          "rightLeg": 0.41377551020408165
+        },
+        "findings": [
+          {
+            "id": "torso",
+            "title": "Torso position through your stride",
+            "value": 0.8,
+            "unit": "°",
+            "range": [
+              0.1,
+              2
+            ],
+            "coverage": 0.9989795918367347,
+            "time": 24.201666666666668,
+            "explanation": "Median projected angle; the middle 80% of frames spans 0.1–2.0°. This range describes this recording, not an accuracy interval.",
+            "meaning": "This describes your torso relative to the image vertical. It does not measure whole-body lean or tell you to lean farther forward.",
+            "action": "Use the linked frame to check that shoulder and hip points sit on your body. Compare a second recording at the same pace and camera position before changing posture.",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/38446400/"
+          }
+        ],
+        "cadence": null,
+        "priority": "First establish a counted step rhythm and reviewed landing baseline.",
+        "phaseEstimates": [],
+        "contactCandidates": [],
+        "limitations": [
+          "No impact force, ground-contact time, overstriding diagnosis, injury prediction or economy score is inferred.",
+          "Tracking checks are heuristic; verify the overlay. Independent angles are not synchronized 3D."
+        ],
+        "trials": [],
+        "coaching": {
+          "version": 1,
+          "cards": [
+            {
+              "id": "cadence",
+              "findingId": "cadence",
+              "title": "Step rhythm",
+              "status": "Verify first",
+              "current": "Not measured",
+              "target": "Count contact intervals in a clear clip or use a verified watch reading.",
+              "targetValues": null,
+              "action": "Record a clear side view and verify cadence before choosing a metronome setting.",
+              "success": "A counted or watch-confirmed baseline, at a documented speed.",
+              "economy": {
+                "direction": "Could improve or worsen",
+                "reason": "A small cadence change can reduce reaching and knee mechanical work. This is not the same as lower oxygen cost; already economical runners may gain nothing or spend more energy.",
+                "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3022995/",
+                "personalEconomyChangePct": null
+              },
+              "evidenceCoverage": null
+            },
+            {
+              "id": "landing",
+              "title": "Landing relative to your hip",
+              "status": "Review contacts first",
+              "current": "No repeated reviewed-contact measurement yet",
+              "target": "Review 3 separate contacts on each visible leg at each condition.",
+              "action": "Locate first visible contact and confirm the leg; use the hip as a reference, not a centre-of-mass target.",
+              "success": "Record the change in percentage points across at least 3 contacts per condition. A smaller forward offset confirms a mechanical change; zero is not an ideal target.",
+              "economy": {
+                "direction": "Possible mechanical benefit; energy effect unknown",
+                "reason": "Increasing cadence can reduce reaching at fixed speed. An ankle ahead of the hip alone does not diagnose braking or establish wasted energy.",
+                "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3022995/",
+                "personalEconomyChangePct": null
+              },
+              "evidenceCoverage": null
+            },
+            {
+              "id": "strike",
+              "title": "Heel, midfoot or forefoot contact",
+              "status": "Classify visible contact",
+              "current": "Strike is not yet visually classified across 3 contacts",
+              "target": "Keep your habitual contact style during the cadence test.",
+              "action": "Use the slow frame-by-frame review to identify the part of the shoe touching first. A shoe-angle mark adds context; do not force toe-first contact to improve a score.",
+              "success": "Classify at least 3 distinct contacts per visible leg and keep the same category during comparisons. Mixed contacts stay mixed.",
+              "economy": {
+                "direction": "No established saving from switching strike",
+                "reason": "Habitual heel striking is not automatically inefficient. Changing to forefoot contact has no established economy advantage and can worsen short-term economy.",
+                "source": "https://pubmed.ncbi.nlm.nih.gov/31823338/",
+                "personalEconomyChangePct": null
+              },
+              "evidenceCoverage": null
+            },
+            {
+              "id": "posture",
+              "findingId": "torso",
+              "title": "Torso posture",
+              "status": "Maintain relaxed posture",
+              "current": "0.8 ° (central range 0.1–2°)",
+              "target": "Use 0.8° as your habitual reference, not an angle to beat.",
+              "action": "For the cadence comparison, keep your torso relaxed and avoid deliberately adding forward bend. If you already force a lean, compare your relaxed habitual posture at the same pace.",
+              "success": "Check that any deliberate posture cue does not raise settled effort or cause discomfort. Repeat the camera setup; the video angle itself is not an economy target.",
+              "economy": {
+                "direction": "Extra imposed lean may increase energy cost",
+                "reason": "A controlled study of 16 runners found about 8% higher metabolic cost with the larger imposed postural-lean condition. Its postural-lean measure differs from this projected torso angle; this does not mean your angle causes an 8% penalty.",
+                "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135760/",
+                "personalEconomyChangePct": null,
+                "researchEffect": {
+                  "metabolicCostChangePct": 8,
+                  "sampleSize": 16,
+                  "scope": "Study group and imposed conditions only; not a personal estimate"
+                }
+              },
+              "evidenceCoverage": 0.9989795918367347
+            }
+          ],
+          "response": {
+            "status": "Baseline needs speed and cadence",
+            "count": 0,
+            "direction": "unknown",
+            "economyChangePct": null,
+            "action": "Record speed and cadence before interpreting saved trial history."
+          },
+          "priority": "First establish a counted step rhythm and reviewed landing baseline.",
+          "economy": {
+            "status": "Personal economy change not quantified",
+            "personalChangePct": null,
+            "explanation": "These are coaching hypotheses and measurable mechanical targets. Oxygen-cost improvement or deterioration cannot be calculated from this video, speed and heart rate alone."
+          },
+          "protocol": {
+            "settledMinutes": 3,
+            "repetitions": 3,
+            "why": "Three minutes and three matched comparisons are product observation rules, not proof of metabolic steady state or clinical validation."
+          }
+        },
+        "contactSummary": []
+      },
+      "activityMatch": {
+        "offsetSeconds": 32,
+        "durationSeconds": 65.3717,
+        "speedKmh": 9.5,
+        "averageHeartRateBpm": 163,
+        "format": "fit",
+        "method": "video_metadata",
+        "speedSource": "fit",
+        "heartRateSource": "fit"
+      },
+      "fileName": "IMG_0758.MOV",
+      "advice": [
+        {
+          "title": "Fix the recording first",
+          "text": "Too few reliably tracked frames. Re-record 10–20 seconds in bright light with your full body and feet visible. Keep the camera still and avoid other people in frame.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/41418503/"
+        }
+      ]
+    }
+  ]
+}

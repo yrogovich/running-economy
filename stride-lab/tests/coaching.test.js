@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {buildCoaching,cadenceTarget,captureTrial,trialResponse,restoreTrials} from '../dist/coaching.js';
+import {renderNextRun} from '../dist/coaching-view.js';
 const report=()=>({angle:'side',context:{speedKmh:10,surface:'Treadmill',averageHeartRateBpm:145},cadence:{spm:150},selfReport:{effort:4,comfort:'Comfortable'},findings:[{id:'cadence',value:150,unit:'steps/min',coverage:1},{id:'torso',value:13,unit:'°',range:[10,15],coverage:1},{id:'knee-left',title:'Left knee motion',value:45,unit:'° span',coverage:1},{id:'recovery-left',title:'Left leg recovery',value:66,unit:'° knee bend',coverage:1}]});
 const raw=(changes={})=>({trialDate:'2026-11-16',speed:'10',cadence:'158',heartRate:'142',effort:'3',comfort:'Comfortable',matched:true,...changes});
 const trial=(changes={})=>captureTrial(raw(changes),report());
@@ -14,3 +15,13 @@ test('landing and strike decisions use distinct reviewed contacts, never automat
 
 test('local history restores only validated, settled trial data',()=>{const a=trial();const restored=restoreTrials(JSON.parse(JSON.stringify([a])));assert.deepEqual(restored,[a]);assert.equal(restoreTrials([{...a,effort:99},{...a,settledMinutesAttested:0},{...a,matchedConditionsAttested:false},null]).length,0);assert.deepEqual(restoreTrials({}),[]);});
 test('restored feedback is matched to the current speed, cadence target and surface',()=>{const a=trial();assert.equal(trialResponse([a],{speedKmh:10,targetSpm:158,surface:'Treadmill'}).count,1);assert.equal(trialResponse([a],{speedKmh:null,targetSpm:158,surface:'Treadmill'}).count,0);assert.equal(trialResponse([a],{speedKmh:12,targetSpm:158,surface:'Treadmill'}).count,0);assert.equal(trialResponse([a],{speedKmh:10,targetSpm:175,surface:'Treadmill'}).count,0);assert.equal(trialResponse([a],{speedKmh:10,targetSpm:158,surface:'Flat outdoor route'}).count,0);});
+
+test('the next-run headline honors the latest matched trial and current comfort',()=>{
+ const t=report();
+ const view=()=>renderNextRun({...t,coaching:buildCoaching(t)});
+ assert.match(view(),/<h3>Try 158 steps\/min at 10 km\/h<\/h3>/);
+ t.trials=[trial({effort:5})];
+ assert.match(view(),/<h3>Return to your usual rhythm<\/h3>/);
+ t.selfReport.comfort='Uncomfortable';
+ assert.match(view(),/<h3>Put comfort first<\/h3>/);
+});

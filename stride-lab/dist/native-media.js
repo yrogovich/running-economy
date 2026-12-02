@@ -1,4 +1,19 @@
 import {Input,BlobSource,ALL_FORMATS,VideoSampleSink} from './vendor/media-bundle.js?v=coach2-20261116';
+import {zonedTime} from './activity.js';
+
+export async function recordingStart(file) {
+ const input = new Input({source:new BlobSource(file),formats:ALL_FORMATS});
+ try {
+  const tags = await input.getMetadataTags();
+  const recorded = zonedTime(tags.raw?.['com.apple.quicktime.creationdate']);
+  if (recorded !== null) return recorded;
+  return tags.creationTime?.getTime() ?? null;
+ } catch {
+  return null;
+ } finally {
+  input.dispose();
+ }
+}
 export async function openNativeMedia(file){
  const input=new Input({source:new BlobSource(file),formats:ALL_FORMATS});
  try{

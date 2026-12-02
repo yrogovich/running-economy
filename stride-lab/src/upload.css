@@ -1,0 +1,20 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./ui/card.tsx";
+@source "./upload.tsx";
+@theme {
+  --color-card: #fafcf7;
+  --color-card-foreground: #24382f;
+  --color-muted-foreground: #596c5d;
+}
+.file-drop {border:1px dashed #adbea5;align-items:flex-start;transition:background-color .15s,border-color .15s}
+.file-drop.file-hover {background:#e6f1dc;border-color:#335e3d;outline:2px solid #65865c;outline-offset:2px}
+.file-drop .browse-files {background:white;border:1px solid #bdcbb4;color:#294b33;border-radius:6px;padding:7px 13px;font-size:12px;font-weight:600}
+.file-drop button:disabled {opacity:.55;cursor:default}
+.file-row {display:flex;align-items:center;gap:8px;width:100%;padding-top:8px;border-top:1px solid #dfe4da}
+.file-row>span {min-width:0;flex:1}
+.file-row small,.file-row strong {display:block;font-size:11px}
+.file-row small {color:#657565}
+.file-row strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .remove {margin:0}
+@media(max-width:600px) {.extra-views{grid-template-columns:1fr}}

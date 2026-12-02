@@ -1,6 +1,6 @@
 # Stride Lab
 
-Browser-based running movement research prototype. Static ES modules; no build step, server upload, API key, or database. Files remain in browser memory and are discarded on refresh. Third-party requests load Google fonts, pinned MediaPipe 0.10.32 code/WASM (jsDelivr), with Google's heavy pose model served locally from dist/models. This is not fully offline software.
+Browser-based running movement research prototype. The checked-in static modules run directly in the browser. Files remain in browser memory and are discarded on refresh. Third-party requests load Google fonts, pinned MediaPipe 0.10.32 code/WASM (jsDelivr), with Google's heavy pose model served locally from dist/models. This is not fully offline software.
 
 ## Run
 
@@ -11,7 +11,15 @@ npm run dev
 npm test
 ```
 
-Choose side, front, and/or rear clips. Normal-speed H.264 MP4 is recommended; actual MOV/HEVC support depends on the browser. Maximum 300 MB per clip; full duration sampled at the selected 30/60/120 Hz rate, capped by per-file encoded source frame rate. Clips under 5 seconds are rejected. Analysis uses GPU with CPU fallback, supports cancellation, displays landmarks, and exports JSON observations with research links.
+Drop the original side video and an optional **FIT or GPX** file together, or click **Choose files**. For treadmill runs, use the FIT from your watch. If Strava received a FIT, **⋯ → Export Original** downloads it from the activity page on the Strava website. For outdoor runs, **Export GPX** also works. [Strava export instructions](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data).
+
+The embedded video timestamp selects the watch interval. **Adjust clip start** accepts elapsed minutes and seconds, including pauses. FIT uses the recorded session start when available, with the first timed sample as fallback. GPX uses the first GPS point. FIT pace comes from recorded speed or cumulative distance and works indoors without coordinates. GPX pace uses GPS distance. The full clip must fit one continuous segment with sample gaps of at most 15 seconds. Heart rate requires samples covering at least 80% of the clip. Missing measurements stay blank, and the video can be analyzed on its own.
+
+**Advanced options** includes independent rear and front clips for projected pelvis motion, manual run context and sampling rate. Watch measurements apply only to the side video. Explicit manual speed and heart rate take precedence for all selected clips. The shared lab-label export requires manual trial speed.
+
+The upload cards use shadcn/ui. To rebuild the upload interface and the local Garmin FIT decoder after editing `src/`, run `npm ci` and `npm run build`.
+
+Normal-speed H.264 MP4 is recommended; actual MOV/HEVC support depends on the browser. Maximum 300 MB per clip; full duration sampled at the selected 30/60/120 Hz rate, capped by per-file encoded source frame rate. Clips under 5 seconds are rejected. Analysis uses GPU with CPU fallback, supports cancellation, displays landmarks, and exports JSON observations with research links.
 
 ## Scope and scientific limits
 

@@ -43,6 +43,7 @@ export function techniqueReport(raw,angle,width,height,context={}){
 export function compareTechnique(current,previous){
  if(!previous||previous.version!==1||previous.angle!==current.angle)return {compatible:false,reason:'Save a report from the same camera view first.'};
  if(!Number.isFinite(current.context.speedKmh)||!Number.isFinite(previous.context?.speedKmh))return {compatible:false,reason:'Record speed for both sessions to compare technique at a similar pace.'};
+ if(!current.context.surface || ['Other / unknown','unknown'].includes(current.context.surface))return {compatible:false,reason:'Choose the running surface in Advanced options before comparing baselines.'};
  if(Math.abs(current.context.speedKmh-previous.context.speedKmh)>.2||current.context.surface!==previous.context.surface)return {compatible:false,reason:'Match speed (within 0.2 km/h) and surface before comparing. This matching tolerance is a product rule, not physiological equivalence.'};
  const changes=current.findings.flatMap(f=>{const old=previous.findings?.find(p=>p.id===f.id);return old&&Number.isFinite(old.value)?[{title:f.title,delta:+(f.value-old.value).toFixed(1),unit:f.unit}]:[]});
  const currentContacts=summarizeContacts(current.contacts??[]),previousContacts=summarizeContacts(previous.contacts??[]);

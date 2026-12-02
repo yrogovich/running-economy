@@ -11,3 +11,8 @@ test('comparisons require matched view, recorded speed and surface',()=>{const n
 test('reported effort is compared only when both sessions contain it',()=>{const a=report(),b=report();a.selfReport={effort:4};b.selfReport={effort:6};assert.equal(compareTechnique(a,b).changes.find(c=>c.title==='Your reported effort').delta,-2);b.selfReport.effort=null;assert.equal(compareTechnique(a,b).changes.some(c=>c.title==='Your reported effort'),false);});
 
 test('contact comparison requires three distinct measured events per leg in both sessions',()=>{const a=report(),b=report();const contact=(time,value)=>({time,side:'left',source:'user_confirmed_contact',ankleAheadPctLeg:value,kneeFlexionDeg:15,trunkTiltDeg:12});a.contacts=[contact(0,20),contact(.8,22),contact(1.6,24)];b.contacts=[contact(0,18),contact(.8,20),contact(1.6,22)];assert.equal(compareTechnique(a,b).changes.find(c=>c.title==='Left contact median: Ankle ahead of hip').delta,2);b.contacts[2].time=.9;assert.equal(compareTechnique(a,b).changes.some(c=>c.title.startsWith('Left contact median')),false);});
+
+test('two GPX runs with unspecified surfaces do not count as matched baselines',()=>{
+ const run=report(frames(),'side',{speedKmh:10,surface:'Other / unknown'});
+ assert.equal(compareTechnique(run,run).compatible,false);
+});
