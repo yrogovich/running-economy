@@ -1,5 +1,5 @@
-import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
-import {screenedPoints} from './tracking.js?v=shoe1-20261116';
+import {hasDuration,sampleSpacing} from './timing.js?v=coach2-20261116';
+import {screenedPoints} from './tracking.js?v=coach2-20261116';
 export const SOURCES = {
  economy: 'https://pubmed.ncbi.nlm.nih.gov/38446400/',
  cadence: 'https://link.springer.com/article/10.1186/s40798-026-01120-y',

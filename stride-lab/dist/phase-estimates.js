@@ -1,6 +1,6 @@
-import {kneeAngle,poseGeometryAt} from './lab.js?v=shoe1-20261116';
-import {screenedPoints} from './tracking.js?v=shoe1-20261116';
-import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
+import {kneeAngle,poseGeometryAt} from './lab.js?v=coach2-20261116';
+import {screenedPoints} from './tracking.js?v=coach2-20261116';
+import {hasDuration,sampleSpacing} from './timing.js?v=coach2-20261116';
 export const PHASE_SOURCE='https://dspace.vut.cz/server/api/core/bitstreams/a0b4c946-9a0c-443e-a8d5-21453ef67f37/content';
 export function estimatePhases(raw,width,height){
  if(!hasDuration(raw))return [];

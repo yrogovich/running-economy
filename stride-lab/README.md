@@ -92,3 +92,8 @@ An optional collapsed experimental phase preview adds knee-extension-based conta
 
 
 Reviewed contacts now support manual four-point shoe-to-surface angle measurement with a zoomable decoded frame. The report retains an annotated screenshot and exports source-pixel annotations, timestamp, angle and a +/-2-pixel placement-sensitivity range. Strike category remains separately reviewer supplied; no marker-derived cutoff or economy grade is applied. Images stay in session memory. Method definitions, capture protocol, evidence register and outstanding validation requirements are in [docs/RUNNING_LAB_SPEC.md](docs/RUNNING_LAB_SPEC.md), also available through the app’s specification link.
+
+
+## Actionable coaching
+
+The report includes a running action plan and per-feature targets with economy outlooks. The conditional cadence experiment calculates a personalised metronome target and expected step-distance change at fixed speed. Reviewed landing, posture, strike, knee motion and recovery have explicit comparison tasks or maintain decisions; no universal angle optimum is invented. A local dated trial log, retained on this device across reloads, records settled effort, heart rate and comfort at matched speed, then recommends repeating, continuing to test, or returning to habitual rhythm. Personal metabolic savings remain unquantified. See [docs/COACHING_SPEC.md](docs/COACHING_SPEC.md) for source evidence and the exact decision rules.

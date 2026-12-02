@@ -1,4 +1,4 @@
-import {Input,BlobSource,ALL_FORMATS,VideoSampleSink} from './vendor/media-bundle.js?v=shoe1-20261116';
+import {Input,BlobSource,ALL_FORMATS,VideoSampleSink} from './vendor/media-bundle.js?v=coach2-20261116';
 export async function openNativeMedia(file){
  const input=new Input({source:new BlobSource(file),formats:ALL_FORMATS});
  try{

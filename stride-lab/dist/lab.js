@@ -1,5 +1,5 @@
-import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
-import {screenedPoints} from './tracking.js?v=shoe1-20261116';
+import {hasDuration,sampleSpacing} from './timing.js?v=coach2-20261116';
+import {screenedPoints} from './tracking.js?v=coach2-20261116';
 // Phase suggestions are an unvalidated review aid; never treated as force-detected contact.
 export const LAB_SOURCES={video:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6044590/',strike:'https://www.mdpi.com/2075-4663/7/1/8',posture:'https://pubmed.ncbi.nlm.nih.gov/38809851/',economy:'https://pubmed.ncbi.nlm.nih.gov/38446400/',foot:'https://pubmed.ncbi.nlm.nih.gov/31823338/'};
 const ok=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.visibility>=.65&&p.x>0&&p.x<1&&p.y>0&&p.y<1;

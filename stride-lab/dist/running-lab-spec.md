@@ -40,7 +40,7 @@ Reviewed 2026-11-16. Audience: recreational runners improving comfort and effici
 - Knee angle: aspect-corrected 2D hip–knee–ankle included angle; contact flexion = 180 minus included angle. Degenerate segments rejected.
 - Foot landmark angle: atan2(heel y − toe y, absolute horizontal heel–toe separation). Positive means toe above heel. No sole calibration, ground-roll correction or validated angle thresholds: cannot automatically label strike category from it.
 - Recovery: maximum ankle height relative to hip among screened frames; knee flexion at that timestamp. This can be affected by outliers and occlusion and requires visual verification.
-- Tracking coverage uses five display levels; it is labelled as evidence coverage. Technique grades are manual review only. Default becomes “Measured · no universal target” rather than implying that the measured observation itself is missing.
+- Tracking coverage uses five display levels; it is labelled as evidence coverage. Technique grades are manual review only. Default shows a practical coaching decision with a measurable next task rather than an empty automatic grade. It does not imply that the decision is a validated technique rating.
 
 ## Laboratory equivalence requirements still open
 
@@ -95,3 +95,8 @@ The reviewed-contact tool now supports a direct manual image measurement: mark t
 Method basis: [Murray et al., Sports 2019, 7(1), 8, section 2](https://www.mdpi.com/2075-4663/7/1/8): first clearly visible contact, manual visual strike classification, and shoe-sole inclination relative to the running surface. Their 240 Hz, perpendicular-camera reliability results do not establish accuracy for this app or lower-rate recordings. The app does not apply Altman–Davis marker-based cutoffs to shoe outlines or MediaPipe landmarks. Heel/midfoot/forefoot remains a separate reviewer observation. Midfoot is not labelled an optimal or metabolically balanced strike.
 
 Each measurement exports the contact timestamp, source=manual_shoe_surface, image dimensions, four original-pixel points and angle. A deterministic +/-2 source-pixel perturbation of each marked coordinate gives a placement-sensitivity range; this is not a confidence interval, total measurement error, or substitute for inter-rater validation. Poor contact visibility, blur, hidden surface and perspective require skipping the measurement. No force, injury risk or economy benefit is inferred. Annotated images stay in session memory; numerical annotations are retained if a baseline is saved or report data downloaded.
+
+
+## Actionable coaching and response tracking — 2026-11-16
+
+The report now supplies a per-spec estimate, coaching decision, measurable comparison task, economy outlook and success check. Cadence offers a conditional +5% trial with the exact speed–cadence step-distance calculation; landing uses reviewed per-leg contact medians; posture, strike and recovery explain what to preserve and which forced changes lack evidence of benefit. A matched-day trial log distinguishes adverse, mixed, unchanged and promising self-reported responses, showing signed effort and heart-rate deltas. It does not turn those proxies into a personal metabolic percentage. See [the coaching specification](COACHING_SPEC.md) for the full rules, primary evidence and verification scope.

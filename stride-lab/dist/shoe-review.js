@@ -1,4 +1,4 @@
-import {measureShoeAngle} from './shoe-angle.js?v=shoe1-20261116';
+import {measureShoeAngle} from './shoe-angle.js?v=coach2-20261116';
 export function reviewShoeAngle({image,side,time,ankle,previous,onSave}){
  const width=image.videoWidth,height=image.videoHeight,points=previous?.points?.map(p=>({...p}))??[];
  let full=!ankle, cursor=null;

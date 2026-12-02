@@ -1,4 +1,4 @@
-import {samplingPlan} from './timing.js?v=shoe1-20261116';
+import {samplingPlan} from './timing.js?v=coach2-20261116';
 export function captureRunContext({speed,heartRate,surface,samplingHz,sourceFps,allowUnknownSource}) {
  const optionalNumber=(raw,min,max,label)=>{
   if(raw===null || raw===undefined || String(raw).trim()==='')return null;

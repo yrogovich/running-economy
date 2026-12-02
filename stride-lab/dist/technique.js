@@ -1,9 +1,9 @@
-import {estimatePhases} from './phase-estimates.js?v=shoe1-20261116';
-import {summarizeContacts} from './contact-summary.js?v=shoe1-20261116';
-import {hasDuration,sampleSpacing} from './timing.js?v=shoe1-20261116';
-import {recoveryFinding,suggestContacts} from './lab.js?v=shoe1-20261116';
-import {cadenceFromSignal,SOURCES} from './metrics.js?v=shoe1-20261116';
-import {screenedPoints} from './tracking.js?v=shoe1-20261116';
+import {estimatePhases} from './phase-estimates.js?v=coach2-20261116';
+import {summarizeContacts} from './contact-summary.js?v=coach2-20261116';
+import {hasDuration,sampleSpacing} from './timing.js?v=coach2-20261116';
+import {recoveryFinding,suggestContacts} from './lab.js?v=coach2-20261116';
+import {cadenceFromSignal,SOURCES} from './metrics.js?v=coach2-20261116';
+import {screenedPoints} from './tracking.js?v=coach2-20261116';
 const q=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.floor((xs.length-1)*p)];
 const good=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>.01&&p.x<.99&&p.y>.01&&p.y<.99&&p.visibility>=.65;
 function longestRun(frames,ids){let best=[],run=[];for(const f of frames){if(f.points&&ids.every(i=>good(f.points[i]))){run.push(f);}else{if(run.length>best.length)best=run;run=[];}}return run.length>best.length?run:best;}

@@ -1,4 +1,4 @@
-import {oxygenCost} from './metrics.js?v=shoe1-20261116';
+import {oxygenCost} from './metrics.js?v=coach2-20261116';
 
 // Export only an explicit data contract, never File objects, paths, or blob URLs.
 export function validationBundle({sessionId, context, clips, reports, lab}) {
